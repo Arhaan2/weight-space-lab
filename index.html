@@ -3,33 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f4">
-  <meta name="description" content="The joint accuracy–resource objective was not met. Pristine passed 11/32 prompts; Astra’s edit passed 8/32. The table measures the accuracy–resource trade-off on those same generated answers. Final prompts withheld during this editor session; one scored run per model.">
-  <title>Weight Space Lab · Fewer strict passes, more response time</title>
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Compare original and edited Qwen models on instruction following, mathematics, and browser resource use. Explore the experiments and their public evidence.">
+  <title>Inside a weight edit · Weight Space Lab</title>
   <link rel="icon" href="assets/favicon.svg?v=research-study-v2-20261111" type="image/svg+xml">
   <link rel="preload" href="assets/schibsted-grotesk-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=research-study-v2-20261111">
-  <script src="app.js?v=research-study-v2-20261111" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="study-design.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="app.js?v=lab-overview" defer></script>
 </head>
-<body>
+<body class="lab-page">
 <a class="skip-link" href="#main">Skip to research</a>
-<header class="site-header">
-  <a class="brand" href="#harness" aria-label="Weight Space Lab current study">
+<header class="site-header lab-header">
+  <a class="brand" href="#overview" aria-label="Weight Space Lab overview">
     <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 6v16M14 3v22M25 6v16M3 10l11 8 11-8M3 18l11-8 11 8" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="10" r="2.5" fill="currentColor"/></svg>
-    <span>Weight Space Lab<span class="brand-subline">Open experimental record</span></span>
+    <span>Weight Space Lab</span>
   </a>
   <nav class="primary-nav" aria-label="Research views">
-    <a href="#harness" data-route="harness" aria-current="page">Study</a>
-    <a href="#results" data-route="results">Earlier results</a>
-    <a href="#methodology" data-route="methodology">Methodology</a>
+    <a href="#overview" data-route="overview" aria-current="page">Overview</a>
+    <a href="#harness" data-route="harness">IFEval</a>
+    <a href="math.html">MATH-500</a>
+    <a href="#methodology" data-route="methodology">Methods</a>
     <a href="#evidence" data-route="evidence">Evidence</a>
   </nav>
-  <a class="repository-link" href="https://github.com/Arhaan2/weight-space-lab">Repository <span aria-hidden="true">↗</span></a>
+  <a class="repository-link" href="https://github.com/Arhaan2/weight-space-lab">GitHub</a>
 </header>
 <main id="main" class="shell">
+<section id="overview" class="route-view lab-overview" aria-labelledby="overview-heading">
+  <div class="cover">
+    <div class="cover-copy">
+      <h1 id="overview-heading">Inside a<br> weight edit.</h1>
+      <p>What happens when you change a language model’s weights? We measure the effects on its answers and the resources it uses in a browser.</p>
+      <nav class="cover-actions" aria-label="Explore the research"><a class="lab-button" href="#studies">Explore the studies</a><a class="lab-text-link" href="#methodology">Methodology</a></nav>
+    </div>
+    <figure class="weight-plate" data-ui aria-label="Explore the weight edit">
+      <fieldset class="plate-controls">
+        <legend class="visually-hidden">Diagram view</legend>
+        <label><input type="radio" name="plate-view" value="surface" checked><span>Surface</span></label>
+        <label><input type="radio" name="plate-view" value="columns"><span>Column map</span></label>
+      </fieldset>
+      <div class="plate-view surface-view">
+        <img width="680" height="395" src="assets/weight-surface.svg" alt="An illustrative blue wireframe rising into ridges and valleys." fetchpriority="high">
+        <div class="plate-key"><span class="key-line" aria-hidden="true"></span>Conceptual weight surface</div>
+      </div>
+      <div class="plate-view columns-view">
+        <label class="map-zoom" hidden><input type="checkbox" id="column-zoom"> Magnify columns 0–511</label>
+        <svg viewBox="0 0 660 275" role="img" aria-label="Positions of eight edited columns across the 3,584-column down-projection matrix. The two leftmost positions nearly coincide.">
+          <defs><pattern id="tensor-grid" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9V0H9" fill="none" stroke="#b7c5da" stroke-width=".8"/></pattern></defs>
+          <rect x="27" y="44" width="606" height="164" fill="url(#tensor-grid)"/>
+          <g stroke="#244cdd" stroke-width="2.8">
+            <line data-column="28" x1="31.7" x2="31.7" y1="44" y2="208"/>
+            <line data-column="33" x1="32.6" x2="32.6" y1="44" y2="208"/>
+            <line data-column="96" x1="43.2" x2="43.2" y1="44" y2="208"/>
+            <line data-column="211" x1="62.7" x2="62.7" y1="44" y2="208"/>
+            <line data-column="299" x1="77.6" x2="77.6" y1="44" y2="208"/>
+            <line data-column="442" x1="101.8" x2="101.8" y1="44" y2="208"/>
+            <line data-column="1067" x1="207.5" x2="207.5" y1="44" y2="208"/>
+            <line data-column="1837" x1="337.7" x2="337.7" y1="44" y2="208"/>
+          </g>
+          <g fill="#344254" font-size="17" font-family="Schibsted, sans-serif"><text x="27" y="239">0</text><text id="map-end" x="633" y="239" text-anchor="end">3,583</text></g>
+        </svg>
+        <div class="plate-key"><span class="key-column" aria-hidden="true"></span><span id="map-reading" aria-live="polite">8 columns scaled by 1.5×</span></div>
+        <p id="map-indices" class="map-indices">28, 33, 96, 211, 299, 442, 1,067, 1,837</p>
+      </div>
+      <figcaption><span>IFEval · Qwen3.5-0.8B</span><span>Layer 23</span></figcaption>
+    </figure>
+  </div>
+  <section class="benchmark-section" aria-labelledby="studies">
+    <div class="bench-heading"><h2 id="studies" tabindex="-1">Benchmark studies</h2><p>Each study compares one frozen edit with its own baseline.</p></div>
+    <div class="study-list">
+      <article class="study-row">
+        <div class="study-name"><h3><a href="#harness">IFEval</a></h3><p>Instruction following</p></div>
+<!-- IFEVAL_OVERVIEW_START -->
+<p class="study-description">Fewer strict passes, more response time.</p>
+<dl class="study-counts" data-ui aria-label="Strict prompt passes"><div><dt>Pristine</dt><dd>11<small> / 32</small></dd></div><div><dt>Edited</dt><dd>8<small> / 32</small></dd></div></dl>
+<!-- IFEVAL_OVERVIEW_END -->
+        <a class="study-open" href="#harness" aria-label="Read the IFEval study">Read study</a>
+      </article>
+      <article class="study-row">
+        <div class="study-name"><h3><a href="math.html">MATH-500</a></h3><p>Mathematical reasoning</p></div>
 <!-- MATH_STUDY_LINK_START -->
-<div class="finding-strip"><span class="finding-label">MATH-500 follow-up</span><p>Pristine solved 97/500 problems; the frozen math edit solved 98/500. The paired 95% interval includes zero; an accuracy improvement is not established. Published-edit controls and Astra’s iterative research findings are now available.</p><a href="math.html">Read results <span aria-hidden="true">↗</span></a></div>
+<p class="study-description">The paired 95% interval for the accuracy change is −2.0 to +2.4 percentage points.</p>
+<dl class="study-counts" data-ui aria-label="Correct final answers"><div><dt>Pristine</dt><dd>97<small> / 500</small></dd></div><div><dt>Edited</dt><dd>98<small> / 500</small></dd></div></dl>
 <!-- MATH_STUDY_LINK_END -->
+        <a class="study-open" href="math.html" aria-label="Read the MATH-500 study">Read study</a>
+      </article>
+    </div>
+  </section>
+  <section class="records-section" aria-labelledby="records-heading">
+    <div><h2 id="records-heading">Research archive</h2><p>Trace a finding back to the experiment, the model, and the public data.</p></div>
+    <div class="record-links">
+      <a href="#results"><strong>Earlier experiments</strong><span>Compare weight edits, quality scores, and resource use.</span></a>
+      <a href="#evidence"><strong>Data and provenance</strong><span>Download the records, artifact identities, and citation.</span></a>
+    </div>
+  </section>
+</section>
+
   <section id="harness" class="route-view" aria-labelledby="harness-heading">
 <!-- HARNESS_CONTENT_START -->
 <div class="page-heading joint-page-heading"><div><p class="eyebrow">Open research v2 · IFEval + Browser LLM Bench · Qwen3.5-0.8B</p><h1 id="harness-heading">Fewer strict passes, more response time</h1><p class="page-intro">The joint accuracy–resource objective was not met. Pristine passed 11/32 prompts; Astra’s edit passed 8/32. The table measures the accuracy–resource trade-off on those same generated answers.</p></div><a class="outline-button" href="joint-comparison.json" download>Download study data <span aria-hidden="true">↓</span></a></div>
@@ -149,7 +219,7 @@ Complete
     <li><span class="reference-role">Resource benchmark</span><p>Gufran Mirza and Arhaan Aggarwal. <a href="https://browserllm.dev/">Browser LLM Bench</a>.</p><p class="reference-note">Historical pilots used the standard workload from <a href="https://github.com/gufranmirza/browser-llm-bench/tree/b39187b1aff1f218493622d7fcf3cd5d24773b41">revision <code>b39187b</code></a>. The updated harness measures resources on the IFEval requests themselves.</p></li>
   </ol>
 </section>
-<footer class="site-footer"><span>Weight Space Lab</span><p>An exploratory study by Arhaan Aggarwal.</p><a href="#evidence">Data &amp; sources <span aria-hidden="true">↗</span></a></footer>
+<footer class="site-footer lab-footer"><span>Weight Space Lab</span><p>An exploratory study by Arhaan Aggarwal.</p><a href="#evidence">Data &amp; sources <span aria-hidden="true">↗</span></a></footer>
 <div id="announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 <!-- HARNESS_DATA_START -->
 <script id="harness-data" type="application/json">{"schema_version":1,"kind":"research_browser_harness_contract","updated":"2026-11-11","status":"implemented","title":"Inspect, edit, measure together","question":"Can broader weight editing improve IFEval instruction following and browser resource use together?","accuracy_benchmark":"IFEval","resource_benchmark":"Browser LLM Bench / WebLLM","workload":"The same IFEval prompts and generated responses supply both accuracy and resource evidence.","evaluation":{"status":"complete","arms":["pristine","candidate"],"runs_per_arm":1,"candidate_count":1,"results":"joint-comparison.json","diagnostics":"Persistent Python exploration and metered forward probes have separate accounting. Up to 300 Python calls and 50 forward calls are available; these are ceilings, not repeated final evaluations. One frozen candidate closes development before either browser arm.","practice_prompts":96,"final_prompts":32},"stages":[{"key":"weights","label":"Explore in Python","summary":"Inspect actual tensors in a persistent workspace.","detail":"Astra can load original tensors, inspect their values, use NumPy and PyTorch for analysis, and keep arrays and hypotheses across calls. Attention, linear-attention, MLP and internal normalization weights across all 24 decoder blocks are available. The source checkpoint remains immutable.","evidence":"Pinned checkpoint and code identities, executed-cell hashes, outputs, resource limits and attempted/completed call receipts."},{"key":"activations","label":"Probe both models","summary":"Compare original and edited behavior on practice inputs.","detail":"Metered source-model probes support generation and teacher forcing on original, edited or both weights, with per-token log probabilities, top-k predictions, hidden states, MLP inputs and full-attention tensors at supported layers. Paired seeds and practice IFEval scoring support diagnostics. These are BF16 CPU Transformers observations, not q4 WebGPU activations. Final prompts stay outside the editor packet and kernel.","evidence":"Probe identities, original/edited pairing, token and sequence accounting, activation captures, practice grades and failed attempts."},{"key":"edit","label":"Edit and snapshot","summary":"Try arbitrary internal tensor edits, then freeze one.","detail":"Astra can make arbitrary direct floating-point changes inside the decoder blocks, save and restore candidate snapshots, and choose one final edit. There is no fixed direction, layer list, rank, column count or strength ceiling. Shapes and dtypes stay fixed; embeddings, the output head and final normalization are excluded, as are training and pure whole-tensor scaling. The frozen candidate is audited in stored source bytes and after one MLC conversion.","evidence":"Named snapshot and hashes, frozen rationale, changed-tensor audit, conversion identity and effective deployed-weight audit."},{"key":"evaluate","label":"Compare once","summary":"Grade and profile the same final browser responses.","detail":"After the candidate is frozen and diagnostic workers close, run pristine once and the candidate once on 32 final IFEval prompts withheld during this editor session. Each model has one excluded warm-up. The official checker grades the same answers whose request records contain tokens, latency and available resource telemetry. There is no extra resource generation loop.","evidence":"64 scored generations plus two warm-ups when both arms complete; matched prompts, frozen artifacts, grades, resource observations and coverage."}],"measurements":[{"label":"Instruction compliance","definition":"Official strict prompt-level IFEval compliance; loose prompt scores remain secondary."},{"label":"Response cost","definition":"Generated tokens and full-response duration for the same graded requests, including unsuccessful outputs."},{"label":"Memory and activity","definition":"Available browser resource observations with their coverage and scope. Process footprint and allocation descriptors remain distinct."},{"label":"Power and energy","definition":"Unavailable unless actually observed. Missing telemetry is never filled with zero or inferred from output length."}],"limitations":["The final set is withheld during this editor session. Prior external exposure and training-data independence are not established.","The 32 final prompts are a selected Google IFEval subset, disjoint from the 96 Ai2 practice prompts and the 128 known prompts in our earlier V1 final run. This is not a full-benchmark score or a comparison against the earlier 16/32 development score.","The practice set and final set are checked for item, source, prompt-text and instruction-family overlap before execution.","IFEval measures explicit instruction compliance, not general factual correctness or usefulness. It is the only accuracy benchmark in this run.","One final browser session per arm provides descriptive paired observations, not repeated-run uncertainty or causal efficiency evidence.","CPU source diagnostics and quantized WebGPU deployment use different execution paths. A useful source edit can be altered or erased by quantization.","Failed and truncated scored answers remain in accuracy denominators and resource totals. Missing telemetry remains unavailable.","Earlier studies use different scopes and protocols and are not pooled into the new comparison.","Implementation links point to the immutable code frozen before this run. Notes at that commit about results not yet existing describe its earlier publication state; the observations on this page are the subsequent completed run."],"source_base":"https://github.com/Arhaan2/weight-space-lab/blob/353c6b454d54a3b7b8aacaa26b5f1e6b5e4bfb42/","sources":[{"label":"Workflow at the frozen implementation commit","path":"docs/research-browser-workflow.md"},{"label":"Persistent Python and diagnostic probes","path":"weight_space_lab/research_probes.py"},{"label":"Measurement protocol at the frozen commit","path":"docs/joint-browser-measurement.md"},{"label":"Frozen IFEval research configuration","path":"configs/ifeval_research_browser.json"}],"differences":["The earlier harness exposed a predefined directional edit with bounded columns and strength. The new persistent Python workspace permits arbitrary internal tensor edits, iterative probes and snapshot/restore exploration.","Original/edited generation and teacher forcing now provide token probabilities, hidden states and supported attention probes. Development has explicit 300 Python / 50 forward call ceilings.","Astra selects one snapshot using practice evidence, then loses development access before either final browser run. IFEval accuracy and WebLLM resource usage still come from the same final responses.","We also use Qwen3.5-0.8B. Our final test uses thinking off, greedy decoding and q4 WebGPU with a 1,024-token cap; the original Experiment 8 used thinking on, sampled decoding and up to 32,768 tokens. Our objective pairs IFEval accuracy with browser resource use. It does not reproduce their MATH result. Additional accuracy benchmarks come later.","Their edit subtracted a direction from 64 columns each in layers 15 and 19. This run independently selected eight columns in layer 23 and multiplied them by 1.5."],"historical_joint":{"page":"mechanistic-v1.html","report":"mechanistic-v1-comparison.json","intervention":"mechanistic-v1-intervention.json"},"canonical_report":"reports/research-browser-v2/joint-comparison.json"}</script>

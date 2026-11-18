@@ -13,6 +13,8 @@
   const shortLabels = {pristine:'Pristine',v1:'V1 edit','v2-r1':'Astra 1','v2-r2':'Astra 2','v2-r3':'Astra 3','astra-r4':'Astra 4'};
   const pointLabels = {pristine:'P',v1:'V1','v2-r1':'A1','v2-r2':'A2','v2-r3':'A3','astra-r4':'A4'};
   const subtitles = {pristine:'Original checkpoint',v1:'Historical selected edit','v2-r1':'Development candidate','v2-r2':'Development candidate','v2-r3':'Development candidate','astra-r4':'Fresh-baseline candidate'};
+  const defaultRoute = $('#overview') ? 'overview' : 'harness';
+  const pageTitles = {overview:'Inside a weight edit', harness:'IFEval study', results:'Earlier experiments', methodology:'Methods', evidence:'Evidence'};
   let data, methods, state = {route:'harness',model:'v1',view:'overview',cohort:'historical',scope:'development',metric:'response',qualityMetric:'prompt_strict',zoom:true,session:null,request:1,trace:'response_ms',record:null};
   try {
     data = JSON.parse($('#research-data').textContent);
@@ -102,7 +104,8 @@
   function readHash() {
     const [route,query='']=location.hash.slice(1).split('?');
     const params=new URLSearchParams(query);
-    state.route=['harness','results','methodology','evidence'].includes(route)?route:'harness';
+    const fragment = document.getElementById(route);
+    state.route = fragment?.closest('.route-view')?.id || (fragment?.closest('#references') ? 'evidence' : defaultRoute);
     if(params.has('cohort')&&['fresh','historical'].includes(params.get('cohort')))state.cohort=params.get('cohort');
     syncCohort();
     if(params.has('model')&&keys.includes(params.get('model')))state.model=params.get('model');
@@ -126,6 +129,29 @@
     history.replaceState(null,'',`#${state.route}${state.route==='results'?'?'+params:''}`);
   }
   function announce(text) { $('#announcement').textContent=text; }
+  const columnZoom = $('#column-zoom');
+  if (columnZoom) {
+    columnZoom.parentElement.hidden = false;
+    const drawColumns = () => {
+      const lastColumn = columnZoom.checked ? 511 : 3583;
+      const visible = [];
+      for (const line of $$('.columns-view [data-column]')) {
+        const column = Number(line.dataset.column);
+        line.style.display = column > lastColumn ? 'none' : '';
+        if (column > lastColumn) continue;
+        const x = 27 + 606 * column / lastColumn;
+        line.setAttribute('x1', x);
+        line.setAttribute('x2', x);
+        visible.push(number(column));
+      }
+      $('#map-end').textContent = number(lastColumn);
+      $('#map-indices').textContent = visible.join(', ');
+      $('#map-reading').textContent = columnZoom.checked ? visible.length + ' of 8 edited columns in view' : '8 columns scaled by 1.5×';
+      $('.columns-view svg').setAttribute('aria-label', `Edited columns from 0 to ${number(lastColumn)}: ${visible.join(', ')}.`);
+    };
+    columnZoom.addEventListener('change', drawColumns);
+    drawColumns();
+  }
   function selectHarnessStage(key, notify = true) {
     const selected = document.querySelector(`[data-harness-stage="${key}"]`);
     if (!selected) return;
@@ -136,7 +162,7 @@
   function renderNavigation() {
     $$('.route-view').forEach(el=>el.classList.toggle('active',el.id===state.route));
     $$('[data-route]').forEach(el=>{if(el.dataset.route===state.route)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
-    document.title=`${state.route[0].toUpperCase()+state.route.slice(1)} · Weight Space Lab`;
+    document.title=`${pageTitles[state.route]} · Weight Space Lab`;
   }
   function selectArtifact(key) {
     const focused=document.activeElement;
@@ -485,7 +511,24 @@
   $('#export-csv').addEventListener('click',exportCSV);
   $('#copy-link').addEventListener('click',async()=>{saveHash();try{await navigator.clipboard.writeText(location.href);$('#copy-link').textContent='Link copied';announce('View link copied.');setTimeout(()=>$('#copy-link').textContent='Copy view link',1800);}catch{$('#copy-link').textContent='Use the address bar';announce('Copy this view from the browser address bar.');}});
   $$('.print-button').forEach(button=>button.addEventListener('click',()=>window.print()));
-  window.addEventListener('hashchange',()=>{const prior=state.route;readHash();render();if(prior!==state.route){window.scrollTo(0,0);const heading=$(`#${state.route}-heading`);heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});announce(`${pretty(state.route)} view.`);}focusRecord();});
+  window.addEventListener('hashchange', () => {
+    const prior = state.route;
+    readHash();
+    render();
+    const fragment = document.getElementById(location.hash.slice(1));
+    if (fragment && !fragment.matches('.route-view')) {
+      fragment.setAttribute('tabindex', '-1');
+      fragment.focus({preventScroll:true});
+      fragment.scrollIntoView({block:'start'});
+    } else if (prior !== state.route || location.hash === '#overview') {
+      window.scrollTo(0, 0);
+      const heading = document.getElementById(state.route + '-heading');
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({preventScroll:true});
+      announce(pageTitles[state.route]);
+    }
+    focusRecord();
+  });
   let printDetails=[];
   window.addEventListener('beforeprint',()=>{printDetails=$$('.methods-details details').map(el=>[el,el.open]);printDetails.forEach(([el])=>el.open=true);});
   window.addEventListener('afterprint',()=>{printDetails.forEach(([el,open])=>el.open=open);printDetails=[];});

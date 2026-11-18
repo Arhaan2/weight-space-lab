@@ -1,0 +1,332 @@
+/* The same study can be read in the current index or its frozen archive. */
+:is(#harness, #results, #methodology, #evidence) {
+  --ground: #f7f8f5;
+  --surface: #fff;
+  --ink: #181b1b;
+  --muted: #53605f;
+  --rule: #d8dedb;
+  --control: #a6b2af;
+  --active: #e8edf9;
+  --accent: #244cdd;
+  --accent-soft: #edf1fe;
+  --radius: 3px;
+  --small: .875rem;
+  --body: 1rem;
+  --text: 1.125rem;
+  --section: 1.5rem;
+  color: var(--ink);
+  font-size: var(--body);
+  line-height: 1.55;
+}
+:is(#harness, #results, #methodology, #evidence) .page-heading {
+  align-items: flex-start;
+  margin: 0 0 clamp(1.75rem, 3vw, 3rem);
+}
+:is(#harness, #results, #methodology, #evidence) .page-heading h1 {
+  max-width: 22ch;
+  font: 600 clamp(2.35rem, 4.35vw, 4.25rem)/1.01 var(--font);
+  letter-spacing: -.054em;
+  text-wrap: balance;
+}
+:is(#harness, #results, #methodology, #evidence) .page-heading .eyebrow {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: var(--small);
+}
+:is(#harness, #results, #methodology, #evidence) .page-intro {
+  max-width: 66ch;
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+}
+:is(#harness, #results, #methodology, #evidence) .section-heading h2,
+#harness .harness-comparison-note h2,
+.document-view :is(.method-overview, .study-ledger, .credit-grid, .next-question) h2 {
+  font-size: clamp(1.25rem, 1.9vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.033em;
+}
+:is(#harness, #results, #methodology, #evidence) .outline-button {
+  min-height: 44px;
+  padding: .6rem 1.05rem;
+  border: 1px solid var(--control);
+  border-radius: 3px;
+  background: var(--surface);
+  font-weight: 600;
+}
+:is(#harness, #results, #methodology, #evidence) .outline-button:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+:is(#harness, #results, #methodology, #evidence) :is(details > summary, .text-button, .row-select) {
+  min-height: 44px;
+}
+:is(#harness, #results, #methodology, #evidence) a:hover,
+:is(#harness, #results, #methodology, #evidence) summary:hover {
+  color: var(--accent);
+}
+:is(#harness, #results, #methodology, #evidence) :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+:is(#harness, #results) .finding-strip {
+  padding: 1rem clamp(.9rem, 1.8vw, 1.6rem);
+  border: 0;
+  background: var(--accent-soft);
+}
+:is(#harness, #results) .finding-strip :is(.finding-label, a) {
+  color: #2442a3;
+  font-weight: 600;
+}
+
+.archive-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #d8dedb;
+  font-size: .875rem;
+}
+.archive-nav strong { margin-right: auto; }
+.archive-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #53605f;
+  text-decoration: none;
+}
+.archive-nav a[aria-current="page"] {
+  color: #244cdd;
+  text-decoration: underline;
+  text-underline-offset: .45em;
+}
+
+/* Give the paired comparison its own spread. The primary outcome stays first. */
+#harness .joint-observed-results { margin-bottom: clamp(2.5rem, 5vw, 5rem); }
+#harness .joint-summary-table { background: var(--surface); }
+#harness .joint-summary-table thead th {
+  font-size: var(--small);
+  color: var(--muted);
+  vertical-align: bottom;
+}
+#harness .joint-observed-results > .joint-summary-table tbody tr:first-child {
+  background: var(--accent-soft);
+}
+#harness .joint-observed-results > .joint-summary-table tbody tr:first-child td {
+  color: var(--accent);
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+  letter-spacing: -.045em;
+}
+#harness .joint-summary-table :is(td, th) {
+  padding: .75rem .9rem;
+  vertical-align: middle;
+}
+#harness .joint-table-note { max-width: 78ch; }
+#harness .harness-joint-reading,
+#harness .joint-cost-reading {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+#harness .joint-scope-note { line-height: 1.6; }
+#harness .joint-scope-note strong { line-height: 1.4; }
+#harness .joint-intervention,
+#harness .harness-workflow,
+#harness .harness-measurement-grid,
+#harness .harness-bottom {
+  margin-block: clamp(2.5rem, 5vw, 5rem);
+}
+#harness .joint-intervention { padding-top: 1.75rem; }
+#harness .harness-workflow {
+  border: 0;
+  border-radius: 3px;
+  padding: clamp(1rem, 2.4vw, 2.5rem);
+  background: #e9eeea;
+}
+#harness .harness-stage-controls button {
+  border-radius: 3px;
+  border-color: transparent;
+}
+#harness .harness-stage-controls button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+}
+#harness .harness-stage-controls button:hover,
+#results .artifact-button:hover { border-color: var(--control); }
+#harness .harness-stage-detail h3 {
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+#harness .harness-stage-detail p { line-height: 1.6; }
+#harness .joint-equation {
+  background: #e8edea;
+  padding: 1.15rem 1.3rem;
+  font-size: 1rem;
+}
+#harness .harness-comparison-note {
+  background: var(--surface);
+  border: 0;
+  padding: clamp(1.15rem, 2.4vw, 2.5rem);
+}
+#harness :is(.joint-download, .harness-sources) a,
+.document-view :is(.method-body, .historical-method-note, .next-question, .credit-grid) a {
+  color: var(--accent);
+}
+@media screen and (min-width: 1060px) {
+  #harness .joint-observed-results:has(> .joint-summary-table + .joint-table-note) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .joint-observed-results > * { grid-column: 1 / -1; }
+  .joint-observed-results > .joint-summary-table {
+    grid-column: 1;
+    grid-row: 2 / 6;
+  }
+  .joint-observed-results > .joint-table-note {
+    grid-column: 1;
+    grid-row: 6;
+  }
+  .joint-observed-results > :is(.harness-joint-reading, .joint-cost-reading, .joint-scope-note, .joint-scope-note + .small-note) {
+    grid-column: 2;
+  }
+  .joint-observed-results > .harness-joint-reading { grid-row: 2; }
+  .joint-observed-results > .joint-cost-reading { grid-row: 3; }
+  .joint-observed-results > .joint-scope-note { grid-row: 4; }
+  .joint-observed-results > .joint-scope-note + .small-note { grid-row: 5 / 7; }
+}
+
+/* The artifact picker, comparison plot and evidence ledger share one active color. */
+#results .page-heading {
+  margin-bottom: 1.5rem;
+}
+#results .page-heading h1 {
+  font-size: clamp(2.15rem, 3.4vw, 3.2rem);
+}
+#results .page-heading .eyebrow { margin-bottom: .6rem; }
+#results :is(.overview-panel, .comparison-panel) {
+  border: 0;
+  border-radius: 3px;
+  background: var(--surface);
+  padding: clamp(1rem, 2vw, 2rem);
+}
+#results .panel-heading h2 {
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+#results .artifact-button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+#results .artifact-button[aria-pressed="true"] small { color: #44516f; }
+#results .segmented {
+  background: #e6eae7;
+  border-radius: 4px;
+}
+#results .segmented button {
+  border-radius: 3px;
+  min-height: 40px;
+}
+#results .segmented button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+#results :is(select, .zoom-control) { min-height: 44px; }
+#results .overview-detail dd { color: var(--accent); letter-spacing: -.035em; }
+#results .overview-detail dd :is(small, span) { letter-spacing: 0; }
+#results .chart-bar { background: #879391; }
+#results .chart-row[data-artifact="pristine"] .chart-bar { background: #596663; }
+#results .chart-row[aria-pressed="true"] .chart-bar { background: var(--accent); }
+
+.document-view .method-overview {
+  background: #e8edea;
+  border: 0;
+  padding: clamp(1.2rem, 2.6vw, 2.5rem);
+}
+.document-view .study-index {
+  font: 600 clamp(1.25rem, 2vw, 1.8rem)/1.15 var(--font);
+  letter-spacing: -.045em;
+  color: var(--accent);
+}
+.document-view .study-ledger article { padding-block: 1.75rem; }
+.document-view .method-body { max-width: 78ch; }
+.document-view .scope-note a { white-space: normal; }
+.document-view .download-row { background: var(--surface); }
+.document-view .download-row a { color: var(--accent); font-weight: 600; }
+.document-view .download-row a small { font-weight: 400; }
+.document-view .download-row a:hover { background: var(--accent-soft); }
+.document-view .download-row a:first-child { padding-left: 1.25rem; }
+.document-view .download-row a:last-child { padding-right: 1.25rem; }
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  #results .workspace-toolbar { flex-wrap: wrap; }
+  #results .workspace-toolbar :is(.text-button, .segmented button) { white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  :is(#harness, #results, #methodology, #evidence) .page-heading h1 {
+    font-size: clamp(2.15rem, 8vw, 3rem);
+  }
+  :is(#harness, #results, #methodology, #evidence) .section-heading > span {
+    white-space: normal;
+  }
+  #results .overview-controls select { min-width: 0; }
+  #results .segmented button { min-height: 44px; }
+  #harness .joint-summary-table :is(td, th) { padding: .65rem .35rem; }
+  #harness .harness-paired-results .joint-summary-table :is(td, th) { font-size: .8125rem; }
+  #harness .harness-paired-results .joint-summary-table tbody tr:first-child td { font-size: 1.1rem; }
+  #harness .harness-stage-panels { min-height: 0; }
+  .document-view .download-row a { padding: 1rem 1.25rem; }
+  .archive-nav { column-gap: 1rem; margin-bottom: 1.5rem; }
+  .archive-nav strong { flex-basis: 100%; }
+  #harness > .scope-note { padding-block: .85rem; }
+}
+@media (max-width: 440px) {
+  /* Each measure carries its own three comparison labels when space is tight. */
+  #harness .harness-paired-results .joint-summary-table,
+  #harness .harness-paired-results .joint-summary-table tbody { display: block; }
+  #harness .harness-paired-results .joint-summary-table thead { display: none; }
+  #harness .harness-paired-results .joint-summary-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .25rem .45rem;
+    padding: .65rem .75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  #harness .harness-paired-results .joint-summary-table :is(th, td) {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+    font-size: .875rem;
+  }
+  #harness .harness-paired-results .joint-summary-table th {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+  #harness .harness-paired-results .joint-summary-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin: .1rem 0;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+}
+@media (prefers-contrast: more) {
+  :is(#harness, #results, #methodology, #evidence) {
+    --rule: #6d7573;
+    --control: #36403e;
+    --muted: #303837;
+  }
+}
+@media print {
+  .archive-nav { display: none; }
+  #harness .harness-workflow { background: transparent; }
+}
