@@ -353,3 +353,41 @@
   .math-record-table { max-height: none; overflow: visible; }
   .math-record-table tr[hidden] { display: table-row !important; }
 }
+
+.answer-review { padding-bottom: 1rem; }
+#changed-answers { width: fit-content; }
+#changed-answers:focus-visible { outline: 2px solid var(--accent); outline-offset: .2rem; }
+.answer-review .answer-finding {
+  max-width: 67ch; margin-top: 1.15rem; font-size: clamp(1.12rem, 1.65vw, 1.4rem); line-height: 1.5;
+}
+.answer-analysis {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(1.6rem, 4vw, 4rem); margin-block: 1.9rem 1rem;
+}
+.answer-analysis p, .answer-case-notes p, .answer-methods p { margin-top: .65rem; line-height: 1.65; }
+.answer-analysis .answer-endings { margin-bottom: 0; }
+.answer-review .answer-scope { max-width: 85ch; color: var(--muted); }
+.answer-case-notes { margin-top: 1.35rem; }
+.answer-case-notes summary {
+  display: list-item; width: fit-content; min-height: 2.75rem; padding-block: .65rem;
+  cursor: pointer; color: var(--accent); font-weight: 600;
+}
+.answer-case-notes summary:hover, .answer-downloads a:hover { text-decoration: underline; }
+.answer-cases :is(th,td) { text-align: left; overflow-wrap: anywhere; }
+.answer-cases th:first-child { width: 23%; }
+.answer-cases td:last-child { width: 50%; }
+.answer-review .answer-downloads { display: flex; gap: 0 1.25rem; flex-wrap: wrap; max-width: none; }
+.answer-downloads a, .answer-methods a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); text-underline-offset: .22em; }
+.answer-methods .math-breakdowns { margin-top: 1.4rem; }
+.answer-methods code { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .answer-analysis { grid-template-columns: minmax(0, 1fr); }
+  .answer-endings.data-table { display: table; table-layout: fixed; font-size: .82rem; }
+  .answer-endings.data-table thead { display: table-header-group; }
+  .answer-endings.data-table tbody { display: table-row-group; }
+  .answer-endings.data-table tr { display: table-row; }
+  .answer-endings.data-table thead th, .answer-endings.data-table tbody :is(th,td) { display: table-cell; padding: .65rem .2rem; white-space: normal; text-align: right; }
+  .answer-endings.data-table tr :first-child { width: 39%; text-align: left; }
+  .answer-endings.data-table td::before { display: none; }
+  .answer-cases.data-table tbody td:last-child { grid-column: 1/-1; width: auto; }
+}

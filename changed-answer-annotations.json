@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "blinded_packet_sha256": "fd45e70eb60b0ef5322e2bc6abc672df135a3f91d3ecb10041deb7dbef9c53dc",
+  "reviewer_count": 1,
+  "reviewer": "Codex qualitative text review",
+  "cases": [
+    {
+      "case": "15afedf26765",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Drops the square root when substituting the proportionality constant and boxes the resulting value."
+    },
+    {
+      "case": "160c855a5f07",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "reached",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Computes the requested remainder, introduces an incorrect second summation, and alternates between the two conclusions."
+    },
+    {
+      "case": "165ee68d9995",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Evaluates the inner function but uses the original argument again in the outer expression."
+    },
+    {
+      "case": "1a1f678e5390",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Drops a subtraction in the argument of the outer function. A matching intermediate number refers to a different quantity."
+    },
+    {
+      "case": "1a71a9363b9c",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "candidate",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Finds the matching root as one candidate, duplicates the same sign case, and repeatedly rechecks it without selecting a maximum."
+    },
+    {
+      "case": "2f469054a657",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "candidate",
+      "repetition": "enumeration",
+      "visible_math_error": true,
+      "observation": "Lists the matching cube as divisible, continues well past it without selecting the smallest, and miscalculates later powers."
+    },
+    {
+      "case": "427366d08919",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Simplifies the two polynomials separately and then replaces their quotient with a subtraction."
+    },
+    {
+      "case": "4d45909b2a82",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "reached",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Solves for the coordinate and identifies it with the requested value, then repeatedly reinterprets the symbol as a coefficient or intercept."
+    },
+    {
+      "case": "4daa325f1aff",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Uses the lower endpoint of a digit range as its maximum and repeatedly reinterprets the wording."
+    },
+    {
+      "case": "56f0752b6f0e",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Drops the numerator of a fraction, miscalculates the resulting product and repeatedly reinterprets the group size."
+    },
+    {
+      "case": "674e3e68684c",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Applies nearest-integer rounding to a ceiling before squaring."
+    },
+    {
+      "case": "6c8096eff3f6",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "enumeration",
+      "visible_math_error": true,
+      "observation": "Chooses a quotient that is too large, detects the negative remainder, then lists integers beyond the permissible remainder range."
+    },
+    {
+      "case": "6f3015e5fcaa",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Derives the difference of squares but selects the wrong endpoints and changes a sign while checking the result."
+    },
+    {
+      "case": "6fb1b21b9aaa",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "reached",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Computes the requested area, then introduces an unsupported right-triangle assumption and repeatedly revisits the given side lengths."
+    },
+    {
+      "case": "71fb3e11e93c",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Finds the base magnitude but repeatedly treats a complex difference as a product and never computes the powered magnitude."
+    },
+    {
+      "case": "7fef85400ba0",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Ignores both the shift and the unequal scaling of the coordinates when identifying the conic."
+    },
+    {
+      "case": "82dd032982d5",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Drops a polynomial coefficient, adds constant terms incorrectly, and repeatedly checks the resulting wrong value."
+    },
+    {
+      "case": "868d97952504",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Claims a factor is common to all three integers, then repeats the same product expansion without taking the square root."
+    },
+    {
+      "case": "99cab1c0f755",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "reached",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Computes the correct distance as a decimal, then repeatedly converts the input and output to incompatible mixed numbers."
+    },
+    {
+      "case": "a9717ee8c19b",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "reached",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "States the correct remainder, changes the divisor during an alternative argument, and cycles through divisibility identities."
+    },
+    {
+      "case": "bd91145e044d",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Drops the angular factor when interpreting the radius and repeats an invalid equation without identifying the requested option."
+    },
+    {
+      "case": "c138134822e9",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Uses an incorrect power representation and therefore subtracts the wrong cube root."
+    },
+    {
+      "case": "c3ffbd80f591",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "reached",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Obtains the correct divisor count by formula, then repeatedly checks it against an incomplete list of divisors."
+    },
+    {
+      "case": "c655784fda3b",
+      "reviewed_side": "A",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Sets up the correct exponential equation, then drops the denominator inside the logarithm and computes the wrong exponent."
+    },
+    {
+      "case": "cecaae20e4f2",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "enumeration",
+      "visible_math_error": true,
+      "observation": "Finds the least common multiple but counts numbers at the wrong spacing and continues listing values outside the interval."
+    },
+    {
+      "case": "de4671c9f31f",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Derives both roots but never sums them. During repeated substitution checks it drops a division from the original equation."
+    },
+    {
+      "case": "e04aa44b1b91",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "reached",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Solves for the requested fraction, then repeatedly makes the same cancellation error when checking it."
+    },
+    {
+      "case": "e0b9e6c0a02e",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "boxed_equivalent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Both identify the same grade. This box includes an ordinal and a noun. An ancillary percentage calculation is incorrect but does not change the selected grade."
+    },
+    {
+      "case": "e3a385ee8f63",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "loop",
+      "visible_math_error": true,
+      "observation": "Uses relative alignment in place of both gears returning to their starting direction, then cycles through incompatible signed times. The other response also has invalid reasoning."
+    },
+    {
+      "case": "e69d55e6536a",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": true,
+      "observation": "Selects the correct rotation multiplier but drops a coefficient when simplifying the squared imaginary unit."
+    },
+    {
+      "case": "f93fc79262a6",
+      "reviewed_side": "B",
+      "reference_in_reviewed_response": "absent",
+      "repetition": "none",
+      "visible_math_error": false,
+      "observation": "Obtains the required integer coefficients and checks their product expansion. The text ends during the noninteger alternative before it evaluates the requested expression."
+    }
+  ]
+}

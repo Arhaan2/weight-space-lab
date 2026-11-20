@@ -1,21 +1,33 @@
 # Weight Space Lab research workbench
 
-## Latest study: November 11, 2026
+The buildless research site opens on an overview of the MATH and IFEval experiments.
+The [study index](index.html#study-index) links each comparison to its methods and data.
+Serve this directory with a static HTTP server. Only this directory belongs in the Pages deployment.
 
-The default Study view now shows the first completed paired IFEval/resource result. Strict compliance fell from 16/32 to 15/32, output tokens increased 1.25%, and observed response time fell 2.97%. Both tokens and time per compliant answer increased; the joint objective was not met. The exact intervention, original rationale, partial telemetry and zero-call pre-load interruption are disclosed.
+## Study index
 
-`joint-comparison.json` and `intervention.json` are sanitized public imports. Regenerate from the source repository with both `--joint-report` and `--intervention-report`, then run the updater check and evidence verifier. Historical cohorts remain separate. The importer also retains an honest fallback for a study that has not run.
+<!-- STUDY_INDEX_START -->
+| Study | Status | Recorded outcome | Evidence |
+| --- | --- | --- | --- |
+| [MATH-500 · fresh layer-20 edit](math.html#comparison-heading) | Complete | Pristine solved 97/500 and the edit solved 98/500. The paired 95% interval spans -2.0 to +2.4 percentage points. | [Data](math-results.json) · [Changed-answer audit](math.html#changed-answers) |
+| [MATH practice · published p50c, short controls](math.html#positive-control) | Complete | With original settings, pristine solved 8/35 and the edit solved 6/35. 112 scored responses across 4 conditions. | [Data](math-control-results.json) |
+| [MATH practice · published p50c, long control](math.html#long-control-incomplete-heading) | Incomplete | 0 scored responses completed. The first pristine request timed out before the edited arm started. A paired score is unavailable. | [Data](math-control-results.json) |
+| [MATH-500 · published p50c, BF16/vLLM reference](math.html#reference-control) | Deferred (CUDA) | Reference bundle prepared. 0 target generations. | [Data](math-control-results.json) |
+| [IFEval held out during editing · layer-23 edit](index.html#harness) | Complete | Pristine strictly passed 11/32 and the edit strictly passed 8/32. | [Data](joint-comparison.json) |
+| [IFEval development · directional edit in layers 19 and 22](mechanistic-v1.html#harness) | Complete | Pristine strictly passed 16/32 and the edit strictly passed 15/32. | [Data](mechanistic-v1-comparison.json) |
+| [IFEval held-out subset · V1 edit](index.html#results?cohort=historical&view=quality&scope=heldout&model=v1) | Complete, inconclusive | 69/128 pristine vs 70/128 edited strict passes. | [Data](results.json) |
+| [IFEval development · three Astra edits](index.html#results?cohort=historical&view=quality&scope=development&model=v2-r1) | Complete | Pristine 16/32 strict passes. Completed edits scored 16/32, 16/32, 16/32 in round order. | [Data](results.json) |
+| [IFEval development · fresh baseline and fourth Astra edit](index.html#results?cohort=fresh&model=astra-r4&view=overview) | Complete | 16/32 pristine vs 16/32 fourth-edit strict passes. 6 model versions and 12 resource sessions. | [Data](fresh-comparison.json) |
+| [Browser resources · fixed-prompt workload](index.html#results?cohort=historical&view=resources&model=v1) | Complete | 5 versions, 10 sessions, 600 measured requests on a fixed resource workload. | [Data](resource-study.json) |
+<!-- STUDY_INDEX_END -->
 
-Buildless GitHub Pages site. Serve this directory with a static HTTP server; no
-package installation, model download or build is required. Only this directory
-belongs in the Pages deployment.
+The [MATH-500 answer audit](math.html#changed-answers) includes all 31 case notes. Its [downloadable report](changed-answer-audit.md) includes a Python example that reproduces the completion table from the public result file.
 
-The default **Study** view presents the measured comparison and describes the current weight/activation inspection,
-directional-edit and same-request browser evaluation workflow. IFEval is the
-single accuracy benchmark. One pristine and one frozen candidate run supply both
-the grades and resource measurements; bounded diagnostic probes are separately
-accounted. Source Transformers activations are explicitly distinguished from
-quantized browser execution. The first paired result is complete; its outcome and limitations appear above the workflow.
+Maintainers can run `python3 scripts/update_study_index.py` from the research checkout after updating the canonical reports or audit. Add `--check` to verify all three indexes and the audit downloads.
+
+## Exploring IFEval
+
+The [IFEval study](index.html#harness) pairs the original model with a frozen layer-23 edit and measures compliance and resources on the same requests. The [earlier directional edit](mechanistic-v1.html#harness) used exposed development prompts.
 
 Three additional views separate completed results, methodology and evidence. Select a
 weight artifact, quality scope or resource metric to inspect actual observations,

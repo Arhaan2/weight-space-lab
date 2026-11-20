@@ -35,7 +35,7 @@
     <div class="cover-copy">
       <h1 id="overview-heading">Inside a<br> weight edit.</h1>
       <p>What happens when you change a language model’s weights? We measure the effects on its answers and the resources it uses in a browser.</p>
-      <nav class="cover-actions" aria-label="Explore the research"><a class="lab-button" href="#studies">Explore the studies</a><a class="lab-text-link" href="#methodology">Methodology</a></nav>
+      <nav class="cover-actions" aria-label="Explore the research"><a class="lab-button" href="#study-index">Explore the studies</a><a class="lab-text-link" href="math.html#changed-answers">Read the MATH-500 audit</a></nav>
     </div>
     <figure class="weight-plate" data-ui aria-label="Explore the weight edit">
       <fieldset class="plate-controls">
@@ -90,6 +90,24 @@
         <a class="study-open" href="math.html" aria-label="Read the MATH-500 study">Read study</a>
       </article>
     </div>
+  </section>
+  <section class="catalog-section" aria-labelledby="study-index">
+    <div class="bench-heading"><h2 id="study-index" tabindex="-1">Study index</h2><p>Each row has its own baseline, workload and evidence.</p></div>
+<!-- STUDY_INDEX_START -->
+<table class="catalog-table"><caption class="visually-hidden">Study status, scope and results</caption>
+<thead><tr><th scope="col">Study</th><th scope="col">Status</th><th scope="col">Recorded outcome</th><th scope="col">Evidence</th></tr></thead><tbody>
+<tr><th scope="row"><a href="math.html#comparison-heading">MATH-500 · fresh layer-20 edit</a></th><td class="catalog-status">Complete</td><td>Pristine solved 97/500 and the edit solved 98/500. The paired 95% interval spans -2.0 to +2.4 percentage points.</td><td><a href="math-results.json" download aria-label="Download data for MATH-500 · fresh layer-20 edit">Data ↓</a><a id="changed-answer-audit" href="math.html#changed-answers" aria-label="Read the MATH-500 changed-answer audit">Answer audit</a></td></tr>
+<tr><th scope="row"><a href="math.html#positive-control">MATH practice · published p50c, short controls</a></th><td class="catalog-status">Complete</td><td>With original settings, pristine solved 8/35 and the edit solved 6/35. 112 scored responses across 4 conditions.</td><td><a href="math-control-results.json" download aria-label="Download data for MATH practice · published p50c, short controls">Data ↓</a></td></tr>
+<tr><th scope="row"><a href="math.html#long-control-incomplete-heading">MATH practice · published p50c, long control</a></th><td class="catalog-status">Incomplete</td><td>0 scored responses completed. The first pristine request timed out before the edited arm started. A paired score is unavailable.</td><td><a href="math-control-results.json" download aria-label="Download data for MATH practice · published p50c, long control">Data ↓</a></td></tr>
+<tr><th scope="row"><a href="math.html#reference-control">MATH-500 · published p50c, BF16/vLLM reference</a></th><td class="catalog-status">Deferred (CUDA)</td><td>Reference bundle prepared. 0 target generations.</td><td><a href="math-control-results.json" download aria-label="Download data for MATH-500 · published p50c, BF16/vLLM reference">Data ↓</a></td></tr>
+<tr><th scope="row"><a href="#harness">IFEval held out during editing · layer-23 edit</a></th><td class="catalog-status">Complete</td><td>Pristine strictly passed 11/32 and the edit strictly passed 8/32.</td><td><a href="joint-comparison.json" download aria-label="Download data for IFEval held out during editing · layer-23 edit">Data ↓</a></td></tr>
+<tr><th scope="row"><a href="mechanistic-v1.html#harness">IFEval development · directional edit in layers 19 and 22</a></th><td class="catalog-status">Complete</td><td>Pristine strictly passed 16/32 and the edit strictly passed 15/32.</td><td><a href="mechanistic-v1-comparison.json" download aria-label="Download data for IFEval development · directional edit in layers 19 and 22">Data ↓</a></td></tr>
+<tr><th scope="row"><a href="#results?cohort=historical&amp;view=quality&amp;scope=heldout&amp;model=v1">IFEval held-out subset · V1 edit</a></th><td class="catalog-status">Complete, inconclusive</td><td>69/128 pristine vs 70/128 edited strict passes.</td><td><a href="results.json" download aria-label="Download data for IFEval held-out subset · V1 edit">Data ↓</a></td></tr>
+<tr><th scope="row"><a href="#results?cohort=historical&amp;view=quality&amp;scope=development&amp;model=v2-r1">IFEval development · three Astra edits</a></th><td class="catalog-status">Complete</td><td>Pristine 16/32 strict passes. Completed edits scored 16/32, 16/32, 16/32 in round order.</td><td><a href="results.json" download aria-label="Download data for IFEval development · three Astra edits">Data ↓</a></td></tr>
+<tr><th scope="row"><a href="#results?cohort=fresh&amp;model=astra-r4&amp;view=overview">IFEval development · fresh baseline and fourth Astra edit</a></th><td class="catalog-status">Complete</td><td>16/32 pristine vs 16/32 fourth-edit strict passes. 6 model versions and 12 resource sessions.</td><td><a href="fresh-comparison.json" download aria-label="Download data for IFEval development · fresh baseline and fourth Astra edit">Data ↓</a></td></tr>
+<tr><th scope="row"><a href="#results?cohort=historical&amp;view=resources&amp;model=v1">Browser resources · fixed-prompt workload</a></th><td class="catalog-status">Complete</td><td>5 versions, 10 sessions, 600 measured requests on a fixed resource workload.</td><td><a href="resource-study.json" download aria-label="Download data for Browser resources · fixed-prompt workload">Data ↓</a></td></tr>
+</tbody></table>
+<!-- STUDY_INDEX_END -->
   </section>
   <section class="records-section" aria-labelledby="records-heading">
     <div><h2 id="records-heading">Research archive</h2><p>Trace a finding back to the experiment, the model, and the public data.</p></div>
