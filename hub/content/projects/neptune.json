@@ -1,0 +1,62 @@
+{
+  "slug": "neptune",
+  "title": "NEPTUNE",
+  "summary": "An offshore computing simulator lets visitors inspect equipment and test how power and cooling respond to failures.",
+  "question": "Which campus designs meet a workload under the simulator’s power, cooling and cost constraints?",
+  "areas": [
+    "Computing and infrastructure",
+    "Embodied systems"
+  ],
+  "tags": [
+    "infrastructure",
+    "power and cooling",
+    "constrained design"
+  ],
+  "kind": "simulation",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "Independent design-stage simulation",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Simulation, equipment interface and design campaigns"
+    }
+  ],
+  "approach": "Select installed equipment, introduce a simulated fault or run a design comparison. A completed campaign records the workload, operating constraints and evaluated design. Its walkthrough uses that campaign’s actual result.",
+  "findings": "The model can identify a feasible tested configuration or report that no evaluated design met the constraints. The release includes recordings and inspected images of the running application.",
+  "limitations": "Physical validation is pending. Equipment response and design feasibility depend on modeled assumptions, and measurements from a tested browser describe that device.",
+  "artifacts": [
+    {
+      "title": "Explore the simulator",
+      "kind": "interactive simulation",
+      "url": "https://arhaan2.github.io/neptune-2035/"
+    },
+    {
+      "title": "Release report and recordings",
+      "kind": "release",
+      "url": "https://github.com/Arhaan2/neptune-2035/releases/tag/visual-v6-2026-10-15",
+      "version": "Visual V6",
+      "date": "2026-10-15"
+    },
+    {
+      "title": "Preserved v2 preview",
+      "kind": "versioned simulation",
+      "url": "https://arhaan2.github.io/neptune-2035/v2-preview/"
+    },
+    {
+      "title": "Simulator source",
+      "kind": "code",
+      "url": "https://github.com/Arhaan2/neptune-2035"
+    }
+  ],
+  "opportunity": {
+    "question": "Which assumption changes the outcome of a design campaign?",
+    "task": "Repeat a public reference campaign, vary one supported input and compare feasible designs across the two runs.",
+    "artifact": "The paired campaign exports and a note explaining the changed assumption."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": "2026-10-15"
+}

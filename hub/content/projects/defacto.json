@@ -1,0 +1,54 @@
+{
+  "slug": "defacto",
+  "title": "DeFacto",
+  "summary": "Team LLaw-Ma built a courtroom simulation for exploring how several model-driven roles use the same case materials.",
+  "question": "How does a simulated legal argument change as different participants respond to the same evidence?",
+  "areas": [
+    "Agents and evaluation",
+    "Applied studies"
+  ],
+  "tags": [
+    "multi-agent systems",
+    "legal education",
+    "case evidence"
+  ],
+  "kind": "tool",
+  "stage": "working prototype",
+  "relationship": "external contribution",
+  "organization": "UC Berkeley CS 294, Team LLaw-Ma",
+  "contributors": [
+    {
+      "name": "Team LLaw-Ma",
+      "role": "Course project team"
+    },
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Full-stack AI engineer on Team LLaw-Ma"
+    }
+  ],
+  "approach": "The application extracts text from a case PDF, creates agents for the participant roles and controls whose turn comes next. A separate analysis interface accepts case documents.",
+  "findings": "The repository contains the role and transition definitions, a working frontend and backend, and mock-trial materials for the exercise.",
+  "limitations": "Simulated arguments are an educational artifact. The project provides no validated measure of legal correctness or courtroom performance.",
+  "artifacts": [
+    {
+      "title": "Team repository and mock-trial materials",
+      "kind": "code",
+      "url": "https://github.com/rohans30/DeFacto"
+    },
+    {
+      "title": "Role and turn definitions",
+      "kind": "code",
+      "url": "https://github.com/rohans30/DeFacto/blob/main/defacto_app/backend/methods.py"
+    }
+  ],
+  "opportunity": {
+    "question": "Which arguments in a simulated turn are grounded in the case?",
+    "task": "Select a passage from a public mock trial and annotate which claims a reader can trace to it.",
+    "artifact": "A short, source-linked example for an educational evaluation."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

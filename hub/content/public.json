@@ -1,0 +1,35 @@
+{
+  "projects": [
+    "weight-space-editing",
+    "browser-llm-bench",
+    "recovery-gym",
+    "synthetic-data-lab",
+    "agent-skill-exchange",
+    "evalsim-research",
+    "neptune",
+    "osworld-v2",
+    "ursa-rover",
+    "lidar-camera-fusion",
+    "medical-qa-grounding",
+    "defacto",
+    "code-security-agent",
+    "transformer-reasoning",
+    "svd-to-lora",
+    "online-prediction-lean",
+    "csr-greenwashing",
+    "machine-translation-survey",
+    "power-plant-siting",
+    "xrpl-lending",
+    "stock-forecasting",
+    "graphics-studies",
+    "startales"
+  ],
+  "people": [
+    "arhaan-aggarwal"
+  ],
+  "notes": [
+    "layer-23-ifeval",
+    "math-500-changed-answers",
+    "published-edit-browser-controls"
+  ]
+}

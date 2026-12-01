@@ -1,0 +1,8 @@
+{
+  "name": "Weight Space Lab",
+  "origin": "https://arhaan2.github.io",
+  "basePath": "/weight-space-lab/",
+  "repository": "https://github.com/Arhaan2/weight-space-lab",
+  "sourceBranch": "main",
+  "featured": ["weight-space-editing", "browser-llm-bench", "neptune"]
+}

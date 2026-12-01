@@ -1,0 +1,56 @@
+{
+  "slug": "ursa-rover",
+  "title": "URSA Rover: Language Interfaces",
+  "summary": "A phone-based language interface translates spoken or written navigation requests into commands for a rover.",
+  "question": "How should a rover interface handle a sequence of movements or an instruction missing a distance?",
+  "areas": [
+    "Embodied systems",
+    "Learning and reasoning"
+  ],
+  "tags": [
+    "robotics",
+    "voice",
+    "on-device models"
+  ],
+  "kind": "tool",
+  "stage": "working prototype",
+  "relationship": "external contribution",
+  "organization": "UC Berkeley FHL Vive Center",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Language and voice interface, rover command prompting"
+    },
+    {
+      "name": "Allen Y. Yang",
+      "role": "Research advisor"
+    }
+  ],
+  "approach": "Hitch Play combines an Android assistant with a rover-side ROS 2 service. Arhaan’s prompt change distinguishes relative and absolute commands, sequences multiple steps and specifies a response to missing inputs.",
+  "findings": "The public project documents an Android device and a Jetson Nano–based Leo Rover setup. The contributor revision shows the interface rules separately from the rover-side implementation credited by the upstream team.",
+  "limitations": "A prototype on this hardware leaves open the reliability of speech recognition and command interpretation in unfamiliar settings.",
+  "artifacts": [
+    {
+      "title": "Language-interface contribution",
+      "kind": "code revision",
+      "url": "https://github.com/Arhaan2/HitchPlay/commit/34e12c5b48b26b7020a7df8f54cc64058b7c9e9c"
+    },
+    {
+      "title": "Hitch Play and original team credits",
+      "kind": "code",
+      "url": "https://github.com/hitchopen/HitchPlay"
+    }
+  ],
+  "opportunity": {
+    "question": "Which written instructions leave the intended movement ambiguous?",
+    "task": "Make a set of example utterances with expected clarifying responses, grounded in the contributed command rules.",
+    "artifact": "An annotated, offline language-interface test set."
+  },
+  "related": [
+    "lidar-camera-fusion"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

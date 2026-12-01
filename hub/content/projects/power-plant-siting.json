@@ -1,0 +1,44 @@
+{
+  "slug": "power-plant-siting",
+  "title": "Power Plant Siting and Population Proximity",
+  "summary": "A geospatial study asks whether U.S. fossil-fuel plants and other plants tend to sit at different distances from cities.",
+  "question": "Does the association between fuel type and city distance survive changes in the city definition and model controls?",
+  "areas": [
+    "Applied studies"
+  ],
+  "tags": [
+    "environmental economics",
+    "geospatial analysis",
+    "regression"
+  ],
+  "kind": "course study",
+  "stage": "completed study",
+  "relationship": "independent prior work",
+  "organization": "Environmental economics and data science",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Geospatial analysis and notebook"
+    }
+  ],
+  "approach": "The notebook joins power-plant locations with Natural Earth populated places, calculates nearest-city distances and fits regressions. Additional checks vary population thresholds, regional controls and capacity weights.",
+  "findings": "The estimated relationship varied across specifications. In the model that included plant age, capacity and region, the distance coefficient was small and statistically uncertain.",
+  "limitations": "Proximity to a city measures geographic distance. Estimating exposure or health effects would require emissions, population and transport data alongside a different study design.",
+  "artifacts": [
+    {
+      "title": "Geospatial study and regression tables",
+      "kind": "notebook",
+      "url": "https://colab.research.google.com/drive/1TPVncNn50i7Chx5S794RmZuV4_91XdUA"
+    }
+  ],
+  "opportunity": {
+    "question": "How sensitive are the estimates to a different definition of a city?",
+    "task": "Compare the notebook’s two population cutoffs with the same sample and model specification.",
+    "artifact": "A paired table and a note on changes to the nearest-city measure."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

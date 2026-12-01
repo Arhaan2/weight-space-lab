@@ -1,0 +1,65 @@
+{
+  "slug": "medical-qa-grounding",
+  "title": "Medical QA Grounding and Reliability",
+  "summary": "A MedHive.AI research project compared ways to check whether a model’s answer about a medical device is supported by its sources.",
+  "question": "Can a retrieval system and an answer judge identify unsupported claims about medical devices?",
+  "areas": [
+    "Learning and reasoning",
+    "Applied studies"
+  ],
+  "tags": [
+    "retrieval",
+    "knowledge graphs",
+    "medical devices"
+  ],
+  "kind": "experiment",
+  "stage": "completed study",
+  "relationship": "affiliated work",
+  "organization": "MedHive.AI and the UC Berkeley Data Discovery program",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Poster coauthor"
+    },
+    {
+      "name": "Amber Tien",
+      "role": "Poster coauthor"
+    },
+    {
+      "name": "Mark Shi",
+      "role": "Poster coauthor"
+    },
+    {
+      "name": "Sean Yue",
+      "role": "Poster coauthor"
+    },
+    {
+      "name": "Hong Yung Yip",
+      "role": "Poster coauthor"
+    },
+    {
+      "name": "Vipul Kashyap",
+      "role": "Poster coauthor"
+    }
+  ],
+  "approach": "The poster describes baseline, retrieval-augmented and knowledge-graph-assisted approaches using FDA 510(k) summaries. A model judge compares generated claims with retrieved evidence.",
+  "findings": "The poster illustrates retrieved text and reports judge scores on twelve synthetic questions covering supported, partially supported and unsupported answers.",
+  "limitations": "The small synthetic sample and model-based scoring leave expert agreement and generalization open. Clinical validation would require a different study.",
+  "artifacts": [
+    {
+      "title": "Original research poster",
+      "kind": "poster",
+      "url": "https://docs.google.com/presentation/d/1FlroNYzmnvrArny-DU4rjr2u9JD1hrGp/edit"
+    }
+  ],
+  "opportunity": {
+    "question": "Where would two human annotators disagree about source support?",
+    "task": "Develop a rubric using public regulatory text and the evidence categories described in the poster.",
+    "artifact": "A rubric and examples drawn from public documents."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "code-security-agent",
+  "title": "Code Vulnerability / Security Agent",
+  "summary": "A Berkeley course project investigated how automated code review could explain potential security issues to a developer.",
+  "question": "How can a reviewer distinguish a useful model warning from a false alarm?",
+  "areas": [
+    "Agents and evaluation",
+    "Computing and infrastructure"
+  ],
+  "tags": [
+    "defensive review",
+    "static analysis",
+    "software quality"
+  ],
+  "kind": "course study",
+  "stage": "working prototype",
+  "relationship": "external contribution",
+  "organization": "UC Berkeley CS 194",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Course project contributor"
+    },
+    {
+      "name": "George Ingebretsen",
+      "role": "Public implementation under the Georgeingebretsen account"
+    }
+  ],
+  "approach": "The project proposed combining static analysis with language-model reasoning. The published Streamlit prototype accepts a file and displays the model’s line, severity and issue labels for human review.",
+  "findings": "The repository provides a review interface, a command-line checker and a proposal. Together they let a reader inspect how the prototype produces and presents findings.",
+  "limitations": "The released prototype does not establish the accuracy of the proposed hybrid method. Detector coverage and false-positive rates remain open.",
+  "artifacts": [
+    {
+      "title": "Course repository",
+      "kind": "code",
+      "url": "https://github.com/Georgeingebretsen/194_security_agent"
+    }
+  ],
+  "opportunity": {
+    "question": "What makes a warning understandable to a developer?",
+    "task": "Compare how the published interface explains a corrected toy example before and after its fix.",
+    "artifact": "A usability note on wording, context and uncertainty."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

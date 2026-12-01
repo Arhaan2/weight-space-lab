@@ -1,0 +1,49 @@
+{
+  "slug": "xrpl-lending",
+  "title": "XRPL Lending Fairness Prototype",
+  "summary": "A Berkeley team investigated lending rules and implemented a testnet prototype for allocating limited funds.",
+  "question": "How does a proportional rule handle simultaneous requests when available funds are limited?",
+  "areas": [
+    "Applied studies",
+    "Computing and infrastructure"
+  ],
+  "tags": [
+    "testnet",
+    "allocation",
+    "lending"
+  ],
+  "kind": "course study",
+  "stage": "working prototype",
+  "relationship": "external contribution",
+  "organization": "UC Berkeley, XRPL team project",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Research coauthor and prototype engineer"
+    },
+    {
+      "name": "XRPL testnet project team",
+      "role": "Research and implementation"
+    }
+  ],
+  "approach": "The source includes a withdrawal service and a proportional-allocation test. The example queues requests, sets the available balance and processes the queue under a chosen allocation strategy.",
+  "findings": "The implementation makes the balance-allocation rule inspectable under constructed testnet scenarios.",
+  "limitations": "The prototype provides no evidence of improved credit access or fairness for a real population. Those questions require a defined fairness measure and suitable data.",
+  "artifacts": [
+    {
+      "title": "Original team repository",
+      "kind": "code",
+      "url": "https://github.com/SKYWALKERRAY/xrpl-testnet-project"
+    }
+  ],
+  "opportunity": {
+    "question": "How does the allocation rule behave when several requests compete for a small balance?",
+    "task": "Trace a worked example and compare the payouts with the stated proportional rule.",
+    "artifact": "A documented test case with expected allocations."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

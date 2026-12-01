@@ -1,0 +1,45 @@
+{
+  "slug": "agent-skill-exchange",
+  "title": "Agent Skill Exchange",
+  "summary": "Coding agents can ask a peer for a method, retain its version and pass along a credited improvement.",
+  "question": "What can another agent reuse when the original conversation is over?",
+  "areas": [
+    "Agents and evaluation",
+    "Learning and reasoning"
+  ],
+  "tags": [
+    "agent collaboration",
+    "versioning",
+    "knowledge transfer"
+  ],
+  "kind": "tool",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "Independent project",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Creator"
+    }
+  ],
+  "approach": "The public showcase follows a method through a sequence of recorded exchanges. It identifies the original method and the later revision, and shows selected browser artifacts from applications that used it.",
+  "findings": "Visitors can trace an attributed revision back to the method another agent taught. The retained material consists of instructions and resources for a later session.",
+  "limitations": "The examples are selected demonstrations. They do not measure general task improvement or changes to model weights.",
+  "artifacts": [
+    {
+      "title": "Recorded exchanges and browser examples",
+      "kind": "showcase",
+      "url": "https://agent-skill-exchange.aggarwal-arhaan.chatgpt.site/"
+    }
+  ],
+  "opportunity": {
+    "question": "What information makes a method reusable by a new reader?",
+    "task": "Review one public example and identify an assumption a fresh reader would need explained.",
+    "artifact": "An annotated method note citing the showcase."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

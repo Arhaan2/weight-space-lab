@@ -1,0 +1,47 @@
+{
+  "slug": "lidar-camera-fusion",
+  "title": "3D–2D Sensor Fusion for Autonomous Racing",
+  "summary": "A worked notebook projects a LiDAR point cloud onto a camera frame and isolates points that belong to a second vehicle.",
+  "question": "How can a two-dimensional vehicle outline select the corresponding three-dimensional measurements?",
+  "areas": [
+    "Embodied systems",
+    "Applied studies"
+  ],
+  "tags": [
+    "LiDAR",
+    "camera calibration",
+    "geometry"
+  ],
+  "kind": "experiment",
+  "stage": "completed study",
+  "relationship": "independent prior work",
+  "organization": "Prior technical study",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Sensor-fusion notebook"
+    }
+  ],
+  "approach": "Extrinsic calibration moves points into the camera coordinate system. Intrinsic calibration and lens correction align them with image pixels. A point-in-polygon test selects measurements inside a segmented vehicle outline.",
+  "findings": "The notebook displays depth-colored camera overlays and the selected cluster in the point cloud for the worked scene.",
+  "limitations": "A visual alignment on the example frame leaves localization error and tracking stability across sequences unmeasured.",
+  "artifacts": [
+    {
+      "title": "Sensor-fusion notebook",
+      "kind": "notebook",
+      "url": "https://colab.research.google.com/drive/1q00LTlMG02A7wYo_MBjlpPsmLtSgEzAg"
+    }
+  ],
+  "opportunity": {
+    "question": "How sensitive is the selected cluster to calibration error?",
+    "task": "Perturb one calibration parameter on the example frame and count the points entering or leaving the outline.",
+    "artifact": "An annotated notebook comparison with the original frame."
+  },
+  "related": [
+    "ursa-rover"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "published-edit-browser-controls",
+  "title": "Testing the published edit in the browser",
+  "date": "2026-11-13",
+  "authors": [
+    "Arhaan Aggarwal"
+  ],
+  "projects": [
+    "weight-space-editing"
+  ],
+  "type": "method",
+  "summary": "Short controls on 35 disjoint practice problems separate patch reconstruction, grading and decoding conditions.",
+  "body": [
+    "The release reconstructed the upstream p50c edit to its published BF16 shard hash. Under the original short, thinking-disabled browser settings, pristine solved 8/35 practice problems and p50c solved 6/35. Each arm had 18 responses that reached the output cap.",
+    "The paper grader and the local grader agreed on all 112 responses from the completed controls. Raising the output ceiling from 1,024 to 3,072 left both arms at 1/7 on the matched seven-problem subset, even as fewer responses reached the limit.",
+    "The local long-budget pristine request timed out before the edited arm started. A BF16/vLLM reference execution remains deferred. These practice results leave the roles of longer generation and the runtime unresolved."
+  ],
+  "references": [
+    {
+      "title": "Practice control report",
+      "url": "math.html#positive-control"
+    },
+    {
+      "title": "Control results",
+      "url": "math-control-results.json"
+    },
+    {
+      "title": "Original research by Takehi, Teoh, Zhang and Khattab",
+      "url": "https://rikiyat.github.io/blog/weight-space-programming/"
+    }
+  ],
+  "visibility": "public",
+  "reviewState": "published"
+}

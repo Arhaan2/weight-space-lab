@@ -1,0 +1,41 @@
+{
+  "slug": "recovery-gym",
+  "title": "Recovery-Gym RL",
+  "summary": "A simulator tests whether a recovery policy can restore a service while preserving transaction integrity.",
+  "question": "Can a learned policy recover from an ambiguous failure as reliably as a rule-based operator?",
+  "areas": [
+    "Agents and evaluation",
+    "Computing and infrastructure"
+  ],
+  "tags": [
+    "reinforcement learning",
+    "service recovery",
+    "partial observation"
+  ],
+  "kind": "simulation",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "Independent reinforcement-learning research",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Environment, policy experiments and verification"
+    }
+  ],
+  "approach": "A policy acts on partial observations. The simulator records each retry and checks the terminal state independently. Saved policies can run on the current observation, and a saved state can be branched to compare recovery decisions.",
+  "findings": "In the version 5 comparison, the selected fixed-curriculum policy succeeded in 1,328 of 1,920 sampled rollouts across 384 worlds. The heuristic succeeded in all 1,920. The selected policy had 55 integrity failures.",
+  "limitations": "The five rollouts per world are repeated observations. The results apply to the simulator, its failure rules and the tested policies. The original package has no public download linked here.",
+  "artifacts": [],
+  "opportunity": {
+    "question": "How should a replication account for repeated rollouts of the same world?",
+    "task": "Specify a world-level comparison that reports recovery, deadlines, false completion and integrity separately.",
+    "artifact": "A replication protocol with the proposed unit of analysis."
+  },
+  "related": [
+    "evalsim-research"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

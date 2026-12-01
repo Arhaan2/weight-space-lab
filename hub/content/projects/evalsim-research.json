@@ -1,0 +1,60 @@
+{
+  "slug": "evalsim-research",
+  "title": "EvalSim: Agent Evaluation Environments",
+  "summary": "EvalSim builds simulated work environments where an agent’s decisions leave evidence that a separate check can verify.",
+  "question": "Did an agent complete the underlying workflow, and what evidence supports its report?",
+  "areas": [
+    "Agents and evaluation",
+    "Computing and infrastructure"
+  ],
+  "tags": [
+    "workflow evaluation",
+    "replay",
+    "outcome verification"
+  ],
+  "kind": "simulation",
+  "stage": "working prototype",
+  "relationship": "affiliated work",
+  "organization": "EvalSim",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "EvalSim co-founder and CEO"
+    },
+    {
+      "name": "Collin Lee",
+      "role": "EvalSim co-founder"
+    },
+    {
+      "name": "Mark Pinski",
+      "role": "EvalSim co-founder"
+    }
+  ],
+  "approach": "The public environments model freight decisions, software repair and refund verification. Replays expose the sequence of decisions, the resulting state and the available outcome checks.",
+  "findings": "The public refund examples show how a timeout can leave the visible reply and the eventual transaction state out of step. The environment provides two recorded cases to inspect.",
+  "limitations": "These cases belong to EvalSim and cover specific simulated workflows. The public replays alone do not establish transfer to operational systems or adaptive self-play results.",
+  "artifacts": [
+    {
+      "title": "EvalSim environments",
+      "kind": "project site",
+      "url": "https://arhaan2.github.io/evalsim-site/"
+    },
+    {
+      "title": "Refund verification replays",
+      "kind": "recorded replay",
+      "url": "https://arhaan2.github.io/evalsim-site/#receipt"
+    }
+  ],
+  "opportunity": {
+    "question": "What evidence should a refund-verification report cite?",
+    "task": "Compare the two public replays and identify the observation supporting each conclusion.",
+    "artifact": "A short case comparison with links to the two outcomes."
+  },
+  "related": [
+    "recovery-gym"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "stock-forecasting",
+  "title": "S&P 500 Forecasting with Machine Learning",
+  "summary": "A course notebook compares linear and tree-based models on historical index prices and engineered market features.",
+  "question": "How much of the apparent price-prediction performance survives a forward-in-time evaluation?",
+  "areas": [
+    "Applied studies",
+    "Learning and reasoning"
+  ],
+  "tags": [
+    "time series",
+    "regression",
+    "evaluation"
+  ],
+  "kind": "course study",
+  "stage": "completed study",
+  "relationship": "independent prior work",
+  "organization": "Applied machine-learning course study",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Data preparation, modeling and notebook"
+    }
+  ],
+  "approach": "The notebook constructs moving averages, volatility and momentum features from historical index prices. It compares linear regression, a decision tree, random forests and gradient-boosted trees.",
+  "findings": "The original model comparison includes held-out prediction plots and error metrics. Its train/test split randomly samples dates.",
+  "limitations": "A random split and features built from closing prices leave temporal leakage and forecast-time availability unresolved. The reported fit cannot establish out-of-sample trading performance.",
+  "artifacts": [
+    {
+      "title": "Original modeling notebook",
+      "kind": "notebook",
+      "url": "https://github.com/Arhaan2/ML-for-Stock-Prediction/blob/main/DMA_Final_Project_Code.ipynb"
+    }
+  ],
+  "opportunity": {
+    "question": "How do errors change on a chronological holdout?",
+    "task": "Repeat the comparison with lagged features and a last-observation baseline using only information available at forecast time.",
+    "artifact": "A walk-forward evaluation notebook."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}
