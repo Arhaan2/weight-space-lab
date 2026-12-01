@@ -111,4 +111,4 @@ The case notes summarize a single review of private response text. The public fi
 | Blind review packet | `fd45e70eb60b0ef5322e2bc6abc672df135a3f91d3ecb10041deb7dbef9c53dc` |
 | Blind annotations | `7715e256107bdb8385941c9541223baf3ce6975e2f7e7ed58775b1fe436c9c5e` |
 
-[Study index](index.html#study-index) · [Original MATH-500 report](math.html#comparison-heading) · [Paired public results](math-results.json) · [Paper-grader audit](math-grader-ablation.json) · [Blind annotations](changed-answer-annotations.json)
+[Study index](experiment.html#study-index) · [Original MATH-500 report](math.html#comparison-heading) · [Paired public results](math-results.json) · [Paper-grader audit](math-grader-ablation.json) · [Blind annotations](changed-answer-annotations.json)
