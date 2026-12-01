@@ -16,7 +16,7 @@ RELATIONSHIPS = {"independent prior work", "external contribution", "affiliated 
 PUBLIC = {"slug", "visibility", "reviewState"}
 PROJECT = PUBLIC | set("title summary question areas tags kind stage relationship organization contributors approach findings limitations opportunity artifacts related lastReviewedAt lastActivityAt sourceReferences".split())
 NOTE = PUBLIC | {"title", "date", "authors", "projects", "type", "summary", "body", "references"}
-PERSON = PUBLIC | {"name", "role", "bio", "links"}
+PERSON = PUBLIC | {"name", "role", "portrait", "links"}
 ARTIFACT = set("title kind url version date method result limitations sourceRevision".split())
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
@@ -63,7 +63,7 @@ def load_catalog(directory):
             if not SLUG.fullmatch(slug) or slug in records:
                 raise ValueError(f"Invalid or duplicate slug in {group}: {slug}")
             record = read(directory / group / (slug + ".json"))
-            fields(record, schema, schema - {"sourceReferences"})
+            fields(record, schema, schema - {"sourceReferences", "portrait"})
             if record["slug"] != slug or (record["visibility"], record["reviewState"]) != ("public", "published"):
                 raise ValueError(f"Unapproved record: {slug}")
             records[slug] = record
@@ -86,5 +86,8 @@ def load_catalog(directory):
             raise ValueError(f"Missing note project: {note['slug']}")
         check_artifacts(note["references"], {"title", "url"}, {"title", "url"})
     for person in collections["people"].values():
+        if "portrait" in person and not re.fullmatch(
+                re.escape(person["slug"]) + r"\.(?:jpg|png|webp)", person["portrait"]):
+            raise ValueError(f"Invalid portrait filename for {person['slug']}")
         check_artifacts(person["links"], {"title", "url"}, {"title", "url"})
     return collections

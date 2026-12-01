@@ -359,3 +359,20 @@ a.feature-row:hover .feature-arrow { transform: translate(2px, -2px); }
 @media (prefers-reduced-motion: no-preference) {
   .arrived { animation: arrive .34s var(--ease); }
 }
+
+.person-heading { display: flex; align-items: center; gap: clamp(18px, 3.5vw, 48px); }
+.person-portrait { flex: none; width: clamp(100px, 14vw, 160px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.person-entry { padding-block: 30px; border-top: 1px solid var(--line); }
+.person-entry h2 { font-size: clamp(26px, 3.6vw, 48px); }
+.person-entry h2 a { color: var(--ink); text-decoration-thickness: .045em; text-underline-offset: .12em; }
+.person-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px; }
+.person-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--green); }
+.person-role, .person-credits li p { color: var(--muted); }
+.person-intro .breadcrumb { margin-bottom: 28px; }
+.person-credits h2 { margin-bottom: 20px; }
+.person-credits li { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 36px; align-items: baseline; }
+@media (max-width: 600px) {
+  .person-credits li { grid-template-columns: 1fr; }
+  .person-intro .person-heading { align-items: flex-start; flex-direction: column; }
+  .person-entry .person-portrait { width: 80px; }
+}
