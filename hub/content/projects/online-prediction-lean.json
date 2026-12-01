@@ -1,0 +1,55 @@
+{
+  "slug": "online-prediction-lean",
+  "title": "Formalizing Online Prediction in Lean",
+  "summary": "Lean 4 modules express mistake and regret bounds for learning from a sequence of predictions and outcomes.",
+  "question": "Which assumptions must be explicit before an online-learning proof can be checked?",
+  "areas": [
+    "Formal methods",
+    "Learning and reasoning"
+  ],
+  "tags": [
+    "Lean 4",
+    "online learning",
+    "proofs"
+  ],
+  "kind": "formalization",
+  "stage": "completed study",
+  "relationship": "independent prior work",
+  "organization": "UC Berkeley graduate course project",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Lean development and course reports"
+    }
+  ],
+  "approach": "Halving tracks a finite set of consistent hypotheses. The Weighted Majority and Hedge modules reason about changing weights through potential inequalities, with separate lemmas for bounded losses.",
+  "findings": "The Halving development states a logarithmic mistake bound when the target belongs to the finite class. The other modules expose the hypotheses used to derive logarithmic inequalities and regret bounds.",
+  "limitations": "Realizability is essential for Halving. Some potential-based declarations assume a weight or cumulative-loss relation as an input. Readers can inspect those premises in each theorem.",
+  "artifacts": [
+    {
+      "title": "Halving source",
+      "kind": "formal proof",
+      "url": "https://github.com/Arhaan2/Formalizing-Online-Prediction-From-Halving-to-Hedge-in-Lean/blob/main/RequestProject/Halving.lean"
+    },
+    {
+      "title": "Weighted Majority source",
+      "kind": "formal proof",
+      "url": "https://github.com/Arhaan2/Formalizing-Online-Prediction-From-Halving-to-Hedge-in-Lean/blob/main/RequestProject/WeightedMajority.lean"
+    },
+    {
+      "title": "Hedge source",
+      "kind": "formal proof",
+      "url": "https://github.com/Arhaan2/Formalizing-Online-Prediction-From-Halving-to-Hedge-in-Lean/blob/main/RequestProject/Hedge.lean"
+    }
+  ],
+  "opportunity": {
+    "question": "Where does an algorithmic assumption enter the regret argument?",
+    "task": "Trace one theorem back to its premises and describe the meaning of each hypothesis in an online prediction run.",
+    "artifact": "A checked Lean example and accompanying explanation."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

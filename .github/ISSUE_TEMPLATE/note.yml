@@ -1,0 +1,33 @@
+name: "Submit a lab note"
+description: "Which method, observation or question does the note explain?"
+title: "[Lab note draft] "
+body:
+  - type: "input"
+    id: "project"
+    attributes:
+      label: "Project or proposed project"
+      description: "Link the existing project or give your proposal a short name."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "question"
+    attributes:
+      label: "Research question"
+      description: "Which method, observation or question does the note explain?"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "artifact"
+    attributes:
+      label: "Artifact or next step"
+      description: "Describe the expected or observed output. For results, include the method, evidence link and limitations."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "credit"
+    attributes:
+      label: "Sources and attribution"
+      description: "Link shareable sources, credit contributors and indicate how you want to be credited. Profile publication is opt-in."
+  - type: "markdown"
+    attributes:
+      value: "This issue is public. Share only material you have permission to publish. A draft becomes a lab record after review."

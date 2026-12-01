@@ -1,0 +1,55 @@
+{
+  "slug": "synthetic-data-lab",
+  "title": "Synthetic Data Lab",
+  "summary": "A workbench for studying which synthetic instruction datasets help a model learn, with a record of how each example was produced.",
+  "question": "Which checks distinguish useful training data from duplicated, incorrect or leaked examples?",
+  "areas": [
+    "Learning and reasoning",
+    "Agents and evaluation"
+  ],
+  "tags": [
+    "synthetic data",
+    "provenance",
+    "evaluation"
+  ],
+  "kind": "tool",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "Independent research",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Workbench implementation and evaluation design"
+    }
+  ],
+  "approach": "Six instruction-generation methods share a data format. Offline controls introduce known errors, including duplicated rows, wrong answers and held-out examples. A downstream comparison protocol holds student, budget and task split fixed.",
+  "findings": "The checks detected the constructed error conditions. Removing duplicate records erased the apparent data-volume gain in the nearest-neighbor diagnostic.",
+  "limitations": "The published results cover authored controls and a retrieval diagnostic. Teacher generation and student fine-tuning were unrun in that report, leaving method rankings open.",
+  "artifacts": [
+    {
+      "title": "Executed results",
+      "kind": "report",
+      "url": "https://github.com/Arhaan2/synthetic-data-lab/blob/main/docs/RESULTS.md"
+    },
+    {
+      "title": "Benchmark protocol",
+      "kind": "method",
+      "url": "https://github.com/Arhaan2/synthetic-data-lab/blob/main/docs/BENCHMARK.md"
+    },
+    {
+      "title": "Workbench source",
+      "kind": "code",
+      "url": "https://github.com/Arhaan2/synthetic-data-lab"
+    }
+  ],
+  "opportunity": {
+    "question": "How sensitive are the controls to near-duplicates?",
+    "task": "Construct a small, original set of paraphrased duplicates paired with distinct examples and known labels.",
+    "artifact": "A provenance-tracked fixture and expected outcomes."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

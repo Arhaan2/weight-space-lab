@@ -1,0 +1,34 @@
+{
+  "slug": "layer-23-ifeval",
+  "title": "Fewer tokens, fewer compliant answers",
+  "date": "2026-11-11",
+  "authors": [
+    "Arhaan Aggarwal"
+  ],
+  "projects": [
+    "weight-space-editing"
+  ],
+  "type": "experiment report",
+  "summary": "A frozen eight-column edit produced shorter outputs overall and three fewer strict IFEval passes.",
+  "body": [
+    "Astra inspected source weights and practice activations, compared doses and controls, then selected eight output columns in layer 23. The final 32 prompts were withheld during this editor session. One original and one edited browser run supplied both the grades and the resource measurements.",
+    "Strict passes fell from 11 to 8. The edit used 16,337 output tokens, down from 17,870. Summed response time increased from 389.54 to 402.18 seconds. Time per strict pass rose from 35.41 to 50.27 seconds.",
+    "All three changed grades were regressions. Practice probes had suggested that an ending token could become more likely, including on incomplete answers. The final comparison measures what happened in this pair of sessions. Its design leaves causal timing effects and generalization open."
+  ],
+  "references": [
+    {
+      "title": "Interactive IFEval report",
+      "url": "experiment.html#harness"
+    },
+    {
+      "title": "Paired measurements",
+      "url": "joint-comparison.json"
+    },
+    {
+      "title": "Frozen edit",
+      "url": "intervention.json"
+    }
+  ],
+  "visibility": "public",
+  "reviewState": "published"
+}

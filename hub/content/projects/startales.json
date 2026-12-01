@@ -1,0 +1,49 @@
+{
+  "slug": "startales",
+  "title": "Startales",
+  "summary": "A mobile astronomy prototype connects a chosen object in the sky with a camera interaction, science content and multilingual stories.",
+  "question": "How can a stargazing interface connect the search for a celestial object with a personalized story?",
+  "areas": [
+    "Applied studies",
+    "Learning and reasoning"
+  ],
+  "tags": [
+    "HCI",
+    "astronomy",
+    "narrative generation"
+  ],
+  "kind": "tool",
+  "stage": "working prototype",
+  "relationship": "external contribution",
+  "organization": "UC Berkeley HCI team project",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Full-stack engineering on the team’s prototype"
+    },
+    {
+      "name": "Startales project team",
+      "role": "Application design and implementation"
+    }
+  ],
+  "approach": "The React interface lets a visitor select an object, use device orientation, confirm that it was found and capture an image. Story settings guide the narrative that follows.",
+  "findings": "The published project documents the phone-specific camera and orientation flow. In the interface, a visitor confirms the object before proceeding.",
+  "limitations": "The prototype provides no measured accuracy for automatic constellation recognition. The experience depends on device capabilities and external services.",
+  "artifacts": [
+    {
+      "title": "Original project overview",
+      "kind": "project README",
+      "url": "https://github.com/Jrendon2449/startales/blob/main/README.md"
+    }
+  ],
+  "opportunity": {
+    "question": "Can a visitor tell when the application is asking for confirmation?",
+    "task": "Review the documented interaction and identify how to distinguish a manual selection from a measured identification.",
+    "artifact": "An annotated interaction walkthrough."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

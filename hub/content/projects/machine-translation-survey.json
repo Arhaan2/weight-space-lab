@@ -1,0 +1,39 @@
+{
+  "slug": "machine-translation-survey",
+  "title": "Machine Translation: A Theoretical Survey",
+  "summary": "A literature survey traces translation architectures and the choices researchers make when evaluating their outputs.",
+  "question": "How did the questions used to evaluate translation change as model architectures changed?",
+  "areas": [
+    "Learning and reasoning",
+    "Applied studies"
+  ],
+  "tags": [
+    "machine translation",
+    "NLP",
+    "evaluation"
+  ],
+  "kind": "survey",
+  "stage": "completed study",
+  "relationship": "independent prior work",
+  "organization": "UC Berkeley School of Information",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Literature review and synthesis"
+    }
+  ],
+  "approach": "The study organizes prior work by architecture, historical setting and evaluation method, including the move toward translation with general-purpose language models.",
+  "findings": "Its contribution is a synthesis of published methods and their evaluation choices. It introduces no new translation model.",
+  "limitations": "A public copy of the original report and bibliography has yet to be linked.",
+  "artifacts": [],
+  "opportunity": {
+    "question": "Which comparisons depend on the language pair or evaluation protocol?",
+    "task": "Prepare a source-linked comparison of two translation evaluations that use different assumptions.",
+    "artifact": "A reading note identifying the languages, test sets and metrics."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

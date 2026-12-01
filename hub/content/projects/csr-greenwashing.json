@@ -1,0 +1,49 @@
+{
+  "slug": "csr-greenwashing",
+  "title": "Greenwashing in Corporate Sustainability Statements",
+  "summary": "An NLP study compares how text classifiers label the language used in corporate sustainability statements.",
+  "question": "Which claims are hardest to distinguish as genuine, mixed or greenwashing?",
+  "areas": [
+    "Learning and reasoning",
+    "Applied studies"
+  ],
+  "tags": [
+    "NLP",
+    "sustainability",
+    "error analysis"
+  ],
+  "kind": "course study",
+  "stage": "completed study",
+  "relationship": "independent prior work",
+  "organization": "UC Berkeley School of Information",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Model comparison and error analysis"
+    },
+    {
+      "name": "David Bamman",
+      "role": "Research advisor"
+    }
+  ],
+  "approach": "The notebook compares a majority-class baseline, TF–IDF logistic regression, ordinal regression and fine-tuned BERT. Confusion matrices and inspected mistakes show how errors differ between labels.",
+  "findings": "The study documents class imbalance and examines the errors hidden by a single aggregate score, including the majority baseline’s treatment of minority classes.",
+  "limitations": "Scores depend on the annotation scheme and how examples were split. The study does not independently establish whether a company fulfilled a claim.",
+  "artifacts": [
+    {
+      "title": "Model training and error analysis",
+      "kind": "notebook",
+      "url": "https://github.com/Arhaan2/Greenwashing-in-CSR-Statements-/blob/main/Model%20Training%20Code.ipynb"
+    }
+  ],
+  "opportunity": {
+    "question": "Do related statements appear on both sides of the split?",
+    "task": "Audit duplicates and near-duplicates before proposing an issuer- or source-grouped evaluation.",
+    "artifact": "A split audit with the grouping rule and counts."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

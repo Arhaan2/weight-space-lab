@@ -1,0 +1,183 @@
+{
+  "slug": "weight-space-editing",
+  "title": "Weight-Space Editing",
+  "summary": "Direct edits to a language model, tested against its original weights on instruction following and mathematics in the browser.",
+  "question": "Can a small edit to language-model weights improve answers while reducing the resources needed to produce them?",
+  "areas": [
+    "Learning and reasoning",
+    "Agents and evaluation"
+  ],
+  "tags": [
+    "Astra",
+    "WebLLM",
+    "IFEval",
+    "MATH-500",
+    "on-device inference"
+  ],
+  "kind": "experiment",
+  "stage": "completed study",
+  "relationship": "lab-originated work",
+  "organization": "Weight Space Lab",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Experiment design, implementation and reporting"
+    }
+  ],
+  "approach": "Start from a pristine Qwen3.5-0.8B checkpoint. A frontier editor proposes changes to selected weights. Freeze each candidate, audit the saved weights and their quantized deployment, then independently grade browser responses. The methods identify each study’s workload, scoring rule and measurement scope.",
+  "findings": "The browser experiments have yet to establish a joint quality and resource improvement. On MATH-500, 16 problems gained credit and 15 lost it. On the later held-out IFEval subset, strict compliance fell from 11/32 to 8/32. Each version below links to its own evidence.",
+  "limitations": "Development workloads, held-out subsets and fixed resource prompts answer different questions. Browser quantization, response limits, interruptions and single sessions constrain interpretation. The upstream p50c result belongs to the authors of Sparks of Weight-Space Programming.",
+  "opportunity": {
+    "question": "How often did the output limit coincide with a change in MATH-500 credit?",
+    "task": "Recompute the completion table from the public paired records and compare it with the 31-case audit.",
+    "artifact": "A reproducible script, the resulting counts and any discrepancies."
+  },
+  "artifacts": [
+    {
+      "title": "Explore the recorded experiments",
+      "kind": "interactive report",
+      "url": "experiment.html#study-index",
+      "method": "Browse each study, its original workload, downloadable measurements and methods."
+    },
+    {
+      "title": "MATH-500 · paired browser study",
+      "kind": "experiment",
+      "url": "math.html#comparison-heading",
+      "version": "Layer 20",
+      "date": "2026-11-12",
+      "method": "One greedy, thinking-disabled generation per problem and arm in q4f16_1 WebLLM, capped at 1,024 output positions.",
+      "result": "Pristine solved 97/500 and the edit solved 98/500. Sixteen problems gained credit and fifteen lost it. The paired 95% interval was −2.0 to +2.4 percentage points.",
+      "limitations": "Both final exports failed after generation. Offline reconstruction recovered the saved grades, response times and token counts. Request-aligned native telemetry and energy remain unavailable."
+    },
+    {
+      "title": "MATH-500 · paired records",
+      "kind": "dataset",
+      "url": "math-results.json"
+    },
+    {
+      "title": "Thirty-one changed answers",
+      "kind": "report",
+      "url": "changed-answer-audit.md",
+      "date": "2026-11-19",
+      "result": "Exactly one response reached the token limit in 22 of the 31 pairs that changed grade.",
+      "limitations": "These case notes describe saved answers. A correct boxed answer alone cannot establish valid reasoning."
+    },
+    {
+      "title": "Published-edit practice controls",
+      "kind": "experiment",
+      "url": "math.html#positive-control",
+      "version": "p50c",
+      "date": "2026-11-13",
+      "method": "Exact reconstruction of the published edit, followed by browser controls on disjoint MATH training problems.",
+      "result": "With the original short settings, pristine scored 8/35 and p50c scored 6/35. The long pristine request timed out before a paired score was available. The BF16/vLLM reference remains deferred.",
+      "limitations": "The practice controls use different problems, decoding settings and sample counts from the authors’ MATH-500 evaluation."
+    },
+    {
+      "title": "Published-edit control measurements",
+      "kind": "dataset",
+      "url": "math-control-results.json"
+    },
+    {
+      "title": "IFEval · held out during editing",
+      "kind": "experiment",
+      "url": "experiment.html#harness",
+      "version": "Layer 23",
+      "date": "2026-11-11",
+      "method": "Astra used practice probes to choose eight output columns, then froze the edit before one paired WebLLM comparison.",
+      "result": "Strict compliance fell from 11/32 to 8/32, with three regressions and no rescues. Tokens fell from 17,870 to 16,337 while summed response time rose from 389.54 to 402.18 seconds.",
+      "limitations": "One baseline session and one edited session on this final subset provide descriptive evidence."
+    },
+    {
+      "title": "Layer-23 paired measurements",
+      "kind": "dataset",
+      "url": "joint-comparison.json"
+    },
+    {
+      "title": "Open weight-research harness",
+      "kind": "protocol",
+      "url": "https://github.com/Arhaan2/weight-space-lab/blob/353c6b454d54a3b7b8aacaa26b5f1e6b5e4bfb42/docs/research-browser-workflow.md",
+      "version": "Research browser V2",
+      "date": "2026-11-11",
+      "method": "Versioned source for diagnostic probes, candidate snapshots and a frozen paired evaluation.",
+      "limitations": "The implementation release established the protocol. The separately published layer-23 comparison records its subsequent execution."
+    },
+    {
+      "title": "Directional mechanistic comparison",
+      "kind": "experiment",
+      "url": "mechanistic-v1.html#harness",
+      "version": "Layers 19 and 22",
+      "date": "2026-11-11",
+      "result": "Strict passes fell from 16/32 to 15/32. Output tokens rose 1.25% and observed response time fell 2.97%. Time per compliant answer rose 3.50%.",
+      "limitations": "These prompts were exposed during development. The initial candidate browser closure and its pre-load continuation remain in the study record."
+    },
+    {
+      "title": "Directional edit measurements",
+      "kind": "dataset",
+      "url": "mechanistic-v1-comparison.json"
+    },
+    {
+      "title": "Fresh six-artifact comparison",
+      "kind": "experiment",
+      "url": "experiment.html#results?cohort=fresh&model=astra-r4&view=overview",
+      "version": "Round 4",
+      "date": "2026-11-10",
+      "method": "Pristine, V1 and four Astra edits on the same 32 development prompts, with two separate resource sessions per artifact.",
+      "result": "Round 4 matched the fresh baseline at 16/32 strict passes and used more output tokens. The joint objective remained unmet.",
+      "limitations": "The editor had seen development results. Fixed-prompt resource measurements use a separate workload."
+    },
+    {
+      "title": "Six-artifact measurements",
+      "kind": "dataset",
+      "url": "fresh-comparison.json"
+    },
+    {
+      "title": "Fixed-prompt resource pilot",
+      "kind": "experiment",
+      "url": "experiment.html#results?cohort=historical&view=resources&model=v1",
+      "date": "2026-11-10",
+      "result": "Five model versions each completed two 60-request resource sessions. Scores from the separate quality experiments retain their original denominators.",
+      "limitations": "A preflight stop and a 22.20-minute inter-session gap split the run. Two sessions per artifact cannot establish a causal efficiency difference."
+    },
+    {
+      "title": "Three-edit development search",
+      "kind": "report",
+      "url": "https://github.com/Arhaan2/weight-space-lab/blob/353c6b454d54a3b7b8aacaa26b5f1e6b5e4bfb42/reports/ifeval-browser-v2-collaboration-run/README.md",
+      "version": "IFEval V2",
+      "date": "2026-11-10",
+      "result": "Each fresh edit matched the saved pristine result of 16/32 strict passes. None met the frozen quality and token selection rule.",
+      "limitations": "Development exposure and different browser versions across the pristine and candidate runs limit causal interpretation."
+    },
+    {
+      "title": "Held-out instruction following",
+      "kind": "report",
+      "url": "https://github.com/Arhaan2/weight-space-lab/blob/353c6b454d54a3b7b8aacaa26b5f1e6b5e4bfb42/reports/ifeval-browser-v1-final/README.md",
+      "version": "IFEval V1",
+      "date": "2026-11-08",
+      "result": "Strict compliance was 69/128 for pristine and 70/128 for the edit. The +0.78125 percentage-point difference had a paired 95% interval of −5.47 to +7.03 points.",
+      "limitations": "Improvement and equivalence remain unestablished. A separate candidate continuation completed the remaining 34 prompts after a supervisor interruption."
+    },
+    {
+      "title": "IFEval methods and references",
+      "kind": "methods",
+      "url": "experiment.html#methodology"
+    },
+    {
+      "title": "Sparks of Weight-Space Programming",
+      "kind": "original research",
+      "url": "https://rikiyat.github.io/blog/weight-space-programming/",
+      "method": "Motivating work by Rikiya Takehi, Jayden Teoh, Alex Zhang and Omar Khattab. Their published intervention and evaluation have separate authorship and settings."
+    },
+    {
+      "title": "Experiment citation",
+      "kind": "citation",
+      "url": "citation.cff"
+    }
+  ],
+  "related": [
+    "browser-llm-bench"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": "2026-11-19"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "transformer-reasoning",
+  "title": "Theoretical Foundations of Transformer Reasoning",
+  "summary": "A Berkeley theory study explored how attention, depth and sequence length constrain chain-of-thought computation.",
+  "question": "Which known lower-bound arguments might help explain a tradeoff between attention heads and reasoning length?",
+  "areas": [
+    "Formal methods",
+    "Learning and reasoning"
+  ],
+  "tags": [
+    "complexity theory",
+    "attention",
+    "lower bounds"
+  ],
+  "kind": "survey",
+  "stage": "completed study",
+  "relationship": "external contribution",
+  "organization": "UC Berkeley",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Literature study and exploratory proof strategies"
+    },
+    {
+      "name": "Lijie Chen",
+      "role": "Research advisor"
+    }
+  ],
+  "approach": "The study examined lower bounds for head-restricted Turing machines and considered parity as a test case for reasoning about attention heads and sequence length.",
+  "findings": "The work identified candidate proof approaches and questions about finite precision and average-case inputs.",
+  "limitations": "The candidate arguments remain exploratory. A new lower bound and a public proof manuscript have not been established.",
+  "artifacts": [
+    {
+      "title": "Researcher’s project account",
+      "kind": "project summary",
+      "url": "https://arhaan2.github.io/projects/transformer-reasoning/"
+    }
+  ],
+  "opportunity": {
+    "question": "Which assumptions are required to transfer a known lower bound?",
+    "task": "Write a comparison of the computational models in two relevant published sources, with explicit precision and input assumptions.",
+    "artifact": "A cited reading note and a table of assumptions."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

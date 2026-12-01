@@ -1,0 +1,52 @@
+{
+  "slug": "svd-to-lora",
+  "title": "Low-Rank Linear Maps: From SVD to LoRA",
+  "summary": "A Fashion-MNIST study compares the error from approximating a weight matrix with the change in the network’s predictions.",
+  "question": "Does the best low-rank reconstruction of a matrix also preserve classification accuracy?",
+  "areas": [
+    "Learning and reasoning",
+    "Formal methods"
+  ],
+  "tags": [
+    "linear algebra",
+    "SVD",
+    "low-rank adaptation"
+  ],
+  "kind": "course study",
+  "stage": "completed study",
+  "relationship": "independent prior work",
+  "organization": "UC Berkeley MATH 110",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Report and experiments"
+    }
+  ],
+  "approach": "The report derives the Eckart–Young reconstruction result, compresses two layers of a trained classifier and tests accuracy across ranks. A second experiment compares direct LoRA adaptation with compressing a full-rank update on rotated images.",
+  "findings": "In the report’s single deterministic run, rank 48 in both selected layers reduced the model from 235,146 to 70,026 parameters. Test accuracy moved from 88.38% to 88.02%. The two layers tolerated compression differently.",
+  "limitations": "The empirical values refer to the architecture, dataset and run documented in the report. Reconstruction optimality alone does not predict task accuracy.",
+  "artifacts": [
+    {
+      "title": "Course research report",
+      "kind": "report",
+      "url": "https://github.com/Arhaan2/Low-Rank-Linear-Maps-in-Machine-Learning-From-the-SVD-to-LoRA/blob/main/Math_110_Project_Report.pdf"
+    },
+    {
+      "title": "Executed notebook",
+      "kind": "notebook",
+      "url": "https://github.com/Arhaan2/Low-Rank-Linear-Maps-in-Machine-Learning-From-the-SVD-to-LoRA/blob/main/MATH110_Low_Rank_Compression_and_LoRA.ipynb"
+    }
+  ],
+  "opportunity": {
+    "question": "Does the layer ordering persist across seeds?",
+    "task": "Specify a seed-matched repeat of the original rank sweep with the same training and test split.",
+    "artifact": "A replication note with per-layer accuracy and reconstruction error."
+  },
+  "related": [
+    "weight-space-editing"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

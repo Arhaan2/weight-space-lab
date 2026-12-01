@@ -1,0 +1,34 @@
+{
+  "slug": "math-500-changed-answers",
+  "title": "What changed on 31 MATH-500 answers?",
+  "date": "2026-11-19",
+  "authors": [
+    "Arhaan Aggarwal"
+  ],
+  "projects": [
+    "weight-space-editing"
+  ],
+  "type": "experiment report",
+  "summary": "The net gain of one correct answer hides 16 gains and 15 losses. The paired audit looks at where each response stopped.",
+  "body": [
+    "The original checkpoint solved 97 of 500 problems. The fresh layer-20 edit solved 98. Looking at the 31 problems that changed grade exposes a pattern that the aggregate score conceals.",
+    "On 22 of those problems, one response finished naturally and its counterpart reached the token limit. Only the naturally finished side had an extractable final answer in those 22 pairs. Seven capped responses had already stated the reference value for the requested quantity before continuing.",
+    "A single blinded qualitative review produced the case notes. The observations retain the original frozen grades. A correct final answer can follow a flawed argument, and an unsuccessful response can contain the right intermediate value. The published table and reproduction script let readers inspect the distinction."
+  ],
+  "references": [
+    {
+      "title": "Complete paired audit and reproduction script",
+      "url": "changed-answer-audit.md"
+    },
+    {
+      "title": "Problem records",
+      "url": "math.html#problem-records"
+    },
+    {
+      "title": "Published audit revision",
+      "url": "https://github.com/Arhaan2/weight-space-lab/commit/ec5a67a0e95536c08ce6caa96a1c1f56dbf6c837"
+    }
+  ],
+  "visibility": "public",
+  "reviewState": "published"
+}

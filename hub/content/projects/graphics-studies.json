@@ -1,0 +1,54 @@
+{
+  "slug": "graphics-studies",
+  "title": "Computer Graphics Studies",
+  "summary": "A collection of Berkeley graphics exercises, including image synthesis with a path tracer and cloth simulation with a mass–spring model.",
+  "question": "How do choices in geometry, sampling and physical approximation affect the visible result?",
+  "areas": [
+    "Computing and infrastructure",
+    "Applied studies"
+  ],
+  "tags": [
+    "rendering",
+    "geometry",
+    "simulation"
+  ],
+  "kind": "course study",
+  "stage": "completed study",
+  "relationship": "external contribution",
+  "organization": "UC Berkeley CS 184/284A",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Course implementation and coauthored write-ups"
+    },
+    {
+      "name": "Ian Wong",
+      "role": "Course implementation and coauthored write-ups"
+    }
+  ],
+  "approach": "The course covered rasterization, meshes, light transport and materials. The published path-tracing write-up follows rays through scene intersections and a bounding volume hierarchy. The cloth write-up models masses, springs and collisions.",
+  "findings": "The two coauthored reports show rendered examples and compare changes in sampling and simulation settings. They belong to one course collection.",
+  "limitations": "Each example uses the scene, settings and implementation described in its write-up. The comparisons do not constitute a general renderer benchmark.",
+  "artifacts": [
+    {
+      "title": "Path tracing and illumination",
+      "kind": "illustrated report",
+      "url": "https://iansw246.github.io/cs184-284a-sp25-hw-webpages/hw3/"
+    },
+    {
+      "title": "Cloth simulation",
+      "kind": "illustrated report",
+      "url": "https://iansw246.github.io/cs184-284a-sp25-hw-webpages/hw4/"
+    }
+  ],
+  "opportunity": {
+    "question": "Which sampling change most reduces noise in one of the example scenes?",
+    "task": "Revisit a published scene with fixed lighting and vary only the sampling parameter.",
+    "artifact": "A labeled image comparison with settings and scene attribution."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

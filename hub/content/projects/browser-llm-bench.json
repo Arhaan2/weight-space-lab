@@ -1,0 +1,66 @@
+{
+  "slug": "browser-llm-bench",
+  "title": "Browser LLM Bench",
+  "summary": "Compare how quickly language models respond in a browser and how much memory they use on the recorded device.",
+  "question": "What changes when the model, runtime or hardware changes under the same request schedule?",
+  "areas": [
+    "Agents and evaluation",
+    "Computing and infrastructure"
+  ],
+  "tags": [
+    "WebGPU",
+    "on-device inference",
+    "measurement"
+  ],
+  "kind": "benchmark",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "Independent collaboration",
+  "contributors": [
+    {
+      "name": "Gufran Mirza",
+      "role": "Benchmark co-developer"
+    },
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Benchmark co-developer, comparison protocol and resource measurement"
+    }
+  ],
+  "approach": "A dedicated Chrome session loads a model, warms it up and measures 60 sequential requests in three windows. A macOS harness captures available native resource readings. Visitors can run a benchmark privately and download the JSON.",
+  "findings": "The published leaderboard links back to versioned measurements. Readers can compare time to first output, generation speed and peak browser memory, then inspect individual configurations.",
+  "limitations": "Output lengths vary. Timing and memory describe the recorded hardware and workload. Answer accuracy requires a separate evaluation. Only explicitly reviewed reports enter the public collection.",
+  "artifacts": [
+    {
+      "title": "Measured leaderboard",
+      "kind": "benchmark",
+      "url": "https://browserllm.dev/"
+    },
+    {
+      "title": "Measurement protocol",
+      "kind": "method",
+      "url": "https://github.com/gufranmirza/browser-llm-bench/blob/main/docs/methodology.md"
+    },
+    {
+      "title": "Versioned reports",
+      "kind": "data",
+      "url": "https://github.com/gufranmirza/browser-llm-bench/tree/main/public/reports"
+    },
+    {
+      "title": "Source repository",
+      "kind": "code",
+      "url": "https://github.com/gufranmirza/browser-llm-bench"
+    }
+  ],
+  "opportunity": {
+    "question": "How repeatable is a configuration on a second device?",
+    "task": "Repeat a published configuration and document the device, runtime, request schedule and unavailable readings.",
+    "artifact": "A reviewed measurement report and a short comparison."
+  },
+  "related": [
+    "weight-space-editing"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}

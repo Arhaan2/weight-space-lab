@@ -1,0 +1,48 @@
+{
+  "slug": "osworld-v2",
+  "title": "OSWorld-v2 Contributions",
+  "summary": "Desktop-agent evaluation tasks and outcome checks contributed during research at Berkeley Artificial Intelligence Research.",
+  "question": "How can an evaluator tell whether an agent actually completed a multistep desktop task?",
+  "areas": [
+    "Agents and evaluation"
+  ],
+  "tags": [
+    "desktop agents",
+    "task design",
+    "virtual machines"
+  ],
+  "kind": "benchmark",
+  "stage": "completed study",
+  "relationship": "external contribution",
+  "organization": "UC Berkeley BAIR",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Task design, executable evaluation and VM verification"
+    },
+    {
+      "name": "Yiyou Sun",
+      "role": "Research advisor"
+    }
+  ],
+  "approach": "Arhaan designed workflows with explicit task configurations, wrote outcome checks and exercised them end to end in virtual machines. The work focused on checking persistent application state.",
+  "findings": "The contributed work produced task configurations, executable checks and VM verification for workflows spanning more than 50 actions. The public project account describes how the checks connect task state to completion.",
+  "limitations": "The individual task files and upstream revision for this contribution still lack a verified public citation. The contribution provides no agent performance result.",
+  "artifacts": [
+    {
+      "title": "Contributor’s project account",
+      "kind": "project summary",
+      "url": "https://arhaan2.github.io/projects/osworld-v2/"
+    }
+  ],
+  "opportunity": {
+    "question": "Which public revision identifies the contributed tasks?",
+    "task": "Match a publicly released benchmark task or change to its original credited contribution.",
+    "artifact": "A source citation with a revision and attribution."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-11-30",
+  "lastActivityAt": null
+}
