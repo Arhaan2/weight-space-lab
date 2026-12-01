@@ -114,6 +114,10 @@ def main():
         dest.mkdir()
         for name in ("hub.css","hub.js","plate.js"):
             shutil.copyfile(HUB / "assets" / name, dest / name)
+        for person in content["people"].values():
+            if "portrait" in person:
+                name = person["portrait"]
+                shutil.copyfile(HUB / "assets" / "people" / name, dest / name)
         logo = re.search(r'<svg class="brand-mark".*?</svg>', (out / "experiment.html").read_text(), re.S).group()
         sharing = ShareCards(out / "assets", out, logo)
         site = Pages(config, content, logo, sharing, out, legacy_ids)

@@ -213,21 +213,37 @@ if (Object.hasOwn(aliases, fragment)) {{
 <aside class="side-note"><h2>Note details</h2><p>{e(n['type'].capitalize())}</p><p>{byline}</p><h3>Research</h3>{self.project_links(n['projects'])}</aside></div>"""
             self.write("notes/"+n["slug"]+"/", n["title"], n["summary"], body, "notes/", n["type"].capitalize(), nice_date(n["date"]))
 
+    def person_heading(self, person, *, directory=False):
+        name = e(person["name"])
+        if directory:
+            heading = "<h2>" + self.a(person["name"], "people/" + person["slug"] + "/") + "</h2>"
+        else:
+            heading = f"<h1>{name}</h1>"
+        portrait = ""
+        if "portrait" in person:
+            src = self.url("hub-assets/" + person["portrait"])
+            portrait = f'<img class="person-portrait" src="{e(src)}" alt="" width="160" height="160">'
+        links = "".join(self.a(link["title"], link["url"]) for link in person["links"])
+        return f"""<div class="person-heading">{portrait}<div>{heading}
+<div class="person-links">{links}</div><p class="person-role">{e(person['role'])}</p></div></div>"""
+
     def profiles(self):
-        people = []
-        for s,p in self.people.items():
-            people.append(f"""<article class="article-row"><div class="meta">{e(p['role'])}</div><div><h2>{self.a(p['name'],'people/'+s+'/')}</h2><p>{e(p['bio'])}</p></div></article>""")
+        entries = []
+        for slug, person in self.people.items():
+            entries.append('<article class="person-entry">' + self.person_heading(person, directory=True) + '</article>')
             credits = []
             for project in self.projects.values():
-                roles = [c["role"] for c in project["contributors"] if c["name"] == p["name"]]
+                roles = [c["role"] for c in project["contributors"] if c["name"] == person["name"]]
                 if roles:
-                    credits.append(f'<li><h3>{self.a(project["title"], "research/"+project["slug"]+"/")}</h3><p>{e(" · ".join(roles))}</p></li>')
-            body = f"""<div class="page-intro"><p class="breadcrumb">{self.a('← People','people/')}</p><h1>{e(p['name'])}</h1><p>{e(p['bio'])}</p></div>
-<div class="content-layout"><section class="content-main text-section"><h2>Project contributions</h2><ul class="artifact-list">{''.join(credits)}</ul></section>
-<aside class="side-note"><h2>{e(p['role'])}</h2>{self.link_list(p['links'])}</aside></div>"""
-            self.write("people/"+s+"/",p["name"],p["bio"],body,"people/","People",p["role"])
-        body = '<div class="page-intro"><h1>People</h1><p>Meet the people who organize the collective. Each project credits its contributors in their original roles.</p></div>'+"".join(people)
-        self.write("people/","People","Contributor profiles and project-specific credits.",body)
+                    link = self.a(project["title"], "research/" + project["slug"] + "/")
+                    credits.append(f'<li><h3>{link}</h3><p>{e(" · ".join(roles))}</p></li>')
+            body = f"""<div class="page-intro person-intro"><p class="breadcrumb">{self.a('← People','people/')}</p>
+{self.person_heading(person)}</div><section class="person-credits"><h2>Project contributions</h2>
+<ul class="artifact-list">{''.join(credits)}</ul></section>"""
+            description = f"{person['name']}’s project contributions at Weight Space Lab."
+            self.write("people/" + slug + "/", person["name"], description, body, "people/", "People", person["role"])
+        body = '<div class="page-intro"><h1>People</h1></div>' + "".join(entries)
+        self.write("people/", "People", "People and their project contributions at Weight Space Lab.", body)
 
     def collaborate(self):
         routes = [
