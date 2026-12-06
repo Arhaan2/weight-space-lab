@@ -356,7 +356,7 @@
         entry.target.classList.add('arrived');
       }
     });
-    for (const target of document.querySelectorAll('.section-head, .feature-row, .note-list > *, .join'))
+    for (const target of document.querySelectorAll('.section-head, .feature-row, .note-list > *, .join, .home-heading, .study-card, .paired-copy'))
       observer.observe(target);
   }
 })();

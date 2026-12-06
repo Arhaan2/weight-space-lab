@@ -13,7 +13,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from catalog import load_catalog, read
 from legacy import export_workbench
-from pages import Pages
+from pages import Pages, STUDY_IMAGES
 from sharing import ShareCards
 
 HUB = Path(__file__).resolve().parent
@@ -112,7 +112,9 @@ def main():
         legacy_ids = export_workbench(ROOT, out)
         dest = out / "hub-assets"
         dest.mkdir()
-        for name in ("hub.css","hub.js","plate.js"):
+        for name in ("hub.css", "hub.js", "plate.js", "home.css", "layer-stack.webp",
+                     "InstrumentSerif-Regular.ttf", "InstrumentSerif-Italic.ttf",
+                     "InstrumentSerif-OFL.txt", *STUDY_IMAGES.values()):
             shutil.copyfile(HUB / "assets" / name, dest / name)
         for person in content["people"].values():
             if "portrait" in person:
