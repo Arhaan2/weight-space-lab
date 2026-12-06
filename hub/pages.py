@@ -9,6 +9,13 @@ from legacy import LEGACY_ALIASES
 from site_actions import ACTIONS, issue_url
 
 
+STUDY_IMAGES = {
+    "weight-space-editing": "study-weight-space.webp",
+    "browser-llm-bench": "study-browser.webp",
+    "neptune": "study-neptune.webp",
+}
+
+
 def e(value):
     return escape(str(value), quote=True)
 
@@ -62,6 +69,7 @@ class Pages:
             here = ' aria-current="page"' if route == path else ' aria-current="location"' if section == path else ""
             nav += f'<a href="{self.url(path)}"{here}>{label}</a>'
         redirect = ""
+        home_styles = f'<link rel="stylesheet" href="{app}home.css">' if not route else ""
         if not route:
             redirect = f"""<script>
 const oldSections = new Set({json_script(sorted(self.legacy_ids))});
@@ -82,12 +90,12 @@ if (Object.hasOwn(aliases, fragment)) {{
 <meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(image)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(title)} · Weight Space Lab"><meta name="twitter:card" content="summary_large_image">
-{redirect}<link rel="stylesheet" href="{app}hub.css"><script src="{app}hub.js" defer></script>
+{redirect}<link rel="stylesheet" href="{app}hub.css">{home_styles}<script src="{app}hub.js" defer></script>
 {('<script src="' + app + 'plate.js" defer></script>') if not route else ''}</head>
-<body><a class="skip-link" href="#hub-main">Skip to content</a>
+<body{' class="lab-home"' if not route else ''}><a class="skip-link" href="#hub-main">Skip to content</a>
 <header class="masthead"><div class="wrap mast-inner"><a class="brand" href="{self.base}" aria-label="Weight Space Lab home">{self.logo}<span>Weight Space Lab</span></a>
 <nav class="site-nav" aria-label="Primary">{nav}</nav></div></header>
-<main id="hub-main" class="wrap">{body}</main>
+<main id="hub-main"{' class="wrap"' if route else ''}>{body}</main>
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="{self.base}">{self.logo}<span>Weight Space Lab</span></a>
 <div>{self.a('Research archive', 'research/')} {self.a('Contribute', 'collaborate/')} {self.a('GitHub ↗', self.config['repository'])}</div></div></footer></body></html>"""
         target = self.output / route / "index.html"
@@ -141,15 +149,35 @@ if (Object.hasOwn(aliases, fragment)) {{
         featured = []
         for slug in self.config["featured"]:
             p = self.projects[slug]
-            path = "research/" + slug + "/"
-            featured.append(f"""<a class="feature-row" href="{self.url(path)}"><span class="feature-kind">{e(p['kind'].capitalize())}</span>
-<div><h3 class="feature-title">{e(p['title'])}</h3><p>{e(p['question'])}</p></div><span class="feature-arrow" aria-hidden="true">↗</span></a>""")
-        body = f"""<section class="hero"><div class="hero-copy"><h1>Research,<br>built together.</h1><p>An independent research collective exploring intelligence, learning, and real-world systems.</p>
-<div class="actions">{self.a('Explore research →','research/','button')} {self.a('Collaborate','collaborate/','text-link')}</div></div>{self.case_matrix()}</section>
-<section class="section-block"><div class="section-head"><h2>Featured research</h2>{self.a('Full archive →','research/','text-link')}</div><div class="feature-list">{''.join(featured)}</div></section>
-<section class="section-block" id="research-map"><div class="section-head"><h2>Research map</h2><p>Explore projects by shared themes. Select a project to inspect its question and artifacts.</p></div>{self.explorer('home')}</section>
-<section class="section-block"><div class="section-head"><h2>From the lab notes</h2>{self.a('All notes →','notes/','text-link')}</div>{self.note_rows(self.notes[:3])}</section>
-<section class="join"><div><h2>Work with us.</h2><p>Replicate a result, bring a project, or help answer an open question.</p></div>{self.a('Find a contribution →','collaborate/','button')}</section>"""
+            path = self.url(f"research/{slug}/")
+            image = ""
+            if slug in STUDY_IMAGES:
+                src = self.url("hub-assets/" + STUDY_IMAGES[slug])
+                image = f'<img src="{src}" alt="" width="1100" height="500" loading="lazy">'
+            featured.append(f"""<article class="study-card"><a href="{path}" aria-labelledby="study-{slug}">
+{image}<h3 id="study-{slug}">{e(p['title'])}<span aria-hidden="true">↗</span></h3></a><p>{e(p['summary'])}</p></article>""")
+        roster = "".join(
+            f'<li><a href="{self.url("people/" + slug + "/")}"><strong>{e(person["name"])}</strong>'
+            f'<span>{e(person["role"])}</span></a></li>' for slug, person in self.people.items()
+        )
+        body = f"""<section class="cover"><div class="wrap cover-layout">
+<div class="cover-copy"><h1>Research,<br><em>built together.</em></h1>
+<p>An independent research collective exploring how machines learn, reason, and interact with the physical world.</p>
+<div class="cover-actions">{self.a('Explore research →','research/','primary-action')}<a class="cover-link" href="#lab-team">Meet the researchers <span aria-hidden="true">↓</span></a></div></div>
+<figure class="cover-figure"><img src="{self.url('hub-assets/layer-stack.webp')}" alt="A single vermilion layer isolated within a folded stack of model weights." width="1440" height="960" fetchpriority="high">
+<figcaption><a href="{self.url('notes/layer-23-ifeval/')}">Intervention schematic for the layer 23 IFEval study <span aria-hidden="true">↗</span></a></figcaption></figure>
+</div></section>
+<section id="lab-team" class="team-band" aria-labelledby="team-title"><div class="wrap team-layout">
+<h2 id="team-title">Researchers</h2><ul>{roster}</ul></div></section>
+<section class="wrap home-section" aria-labelledby="featured-title"><div class="home-heading">
+<h2 id="featured-title">Featured research</h2>{self.a(f'All {len(self.projects)} projects →','research/','home-link')}</div>
+<div class="study-grid">{''.join(featured)}</div></section>
+<section class="paired-study"><div class="wrap paired-layout"><div class="paired-copy">
+<h2>One edit,<br><em>500 problems.</em></h2><p>On MATH-500, a layer-20 edit gained credit on 16 problems and lost it on 15. Compare the two checkpoints, problem by problem.</p>
+{self.a('Read the answer audit →','notes/math-500-changed-answers/','home-link')}</div>{self.case_matrix()}</div></section>
+<section class="wrap home-section" id="research-map"><div class="home-heading"><h2>Research map</h2><p>Choose a theme or a project to explore its question, methods, and artifacts.</p></div>{self.explorer('home')}</section>
+<section class="journal-band"><div class="wrap home-section journal-layout"><div class="home-heading"><h2>Lab notes</h2>{self.a('All notes →','notes/','home-link')}</div>{self.note_rows(self.notes[:3])}</div></section>
+<section class="invitation"><div class="wrap invitation-layout"><div><h2>Work with us.</h2><p>Replicate a result, bring a project, or help answer an open question.</p></div>{self.a('Find a contribution →','collaborate/','primary-action')}</div></section>"""
         self.write("", "Research, built together.", "An independent research collective exploring intelligence, learning, and real-world systems. Explore experiments, simulations, tools and the people behind them.", body, caption="Experiments, benchmarks and simulations")
 
     def catalog(self):
@@ -238,9 +266,12 @@ if (Object.hasOwn(aliases, fragment)) {{
                     link = self.a(project["title"], "research/" + project["slug"] + "/")
                     credits.append(f'<li><h3>{link}</h3><p>{e(" · ".join(roles))}</p></li>')
             body = f"""<div class="page-intro person-intro"><p class="breadcrumb">{self.a('← People','people/')}</p>
-{self.person_heading(person)}</div><section class="person-credits"><h2>Project contributions</h2>
-<ul class="artifact-list">{''.join(credits)}</ul></section>"""
-            description = f"{person['name']}’s project contributions at Weight Space Lab."
+{self.person_heading(person)}</div>"""
+            description = f"{person['name']} · {person['role']} at Weight Space Lab."
+            if credits:
+                listing = f'<ul class="artifact-list">{"".join(credits)}</ul>'
+                body += self.section("Project contributions", listing, "person-credits")
+                description = f"{person['name']}’s project contributions at Weight Space Lab."
             self.write("people/" + slug + "/", person["name"], description, body, "people/", "People", person["role"])
         body = '<div class="page-intro"><h1>People</h1></div>' + "".join(entries)
         self.write("people/", "People", "People and their project contributions at Weight Space Lab.", body)
