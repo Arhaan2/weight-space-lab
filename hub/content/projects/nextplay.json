@@ -1,0 +1,48 @@
+{
+  "slug": "nextplay",
+  "title": "NextPlay",
+  "summary": "A coach and a browser agent share a basketball tactics board. The coach can lock individual actions before the agent revises the play for a shorter clock.",
+  "question": "Can an agent revise a play under time pressure while preserving the coach’s locked decisions?",
+  "areas": ["Agents and evaluation", "Applied studies"],
+  "tags": ["WebMCP", "human-agent collaboration", "basketball"],
+  "kind": "tool",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "OpenAI WebMCP Challenge project",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Project creator"
+    }
+  ],
+  "approach": "The coach and agent edit the same play. Five browser tools let the agent inspect, add, update, validate and animate actions. A coach-only control locks actions. The release demonstration shortens the clock to two seconds after the coach fixes a screen and a route.",
+  "findings": "In two recorded release-candidate runs, the agent retimed two unlocked actions and preserved both locked actions. Each revised play passed all seven structural checks and its animation finished at 1.95 seconds.",
+  "limitations": "The demonstration uses one half-court inbound scenario with stationary defenders. The checks cover timing, possession and action consistency. Basketball effectiveness and scoring probability were unmeasured.",
+  "artifacts": [
+    {
+      "title": "Basketball tactics board",
+      "kind": "live application",
+      "url": "https://next-play-lake.vercel.app/"
+    },
+    {
+      "title": "Release-candidate runs and lock checks",
+      "kind": "report",
+      "url": "https://github.com/Arhaan2/NextPlay/blob/6261c168407ed9652726ee393754bf558916515d/docs/PHASE_STATUS.md"
+    },
+    {
+      "title": "Tactics board source and scenario",
+      "kind": "repository",
+      "url": "https://github.com/Arhaan2/NextPlay"
+    }
+  ],
+  "opportunity": {
+    "question": "How does the board report a clock change that makes a locked action impossible?",
+    "task": "Shorten the clock across a locked action and record the validation result alongside the play state.",
+    "artifact": "A reproducible sequence of edits with before-and-after action snapshots."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-09-03"
+}

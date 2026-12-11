@@ -1,0 +1,57 @@
+{
+  "slug": "evalsim-dispatch",
+  "title": "EvalSim DISPATCH",
+  "summary": "Freight dispatchers compete on the same simulated shifts while an independent ledger checks which orders arrived on time.",
+  "question": "How does a learned dispatch policy handle combinations of disruptions it never encountered during training?",
+  "areas": [
+    "Agents and evaluation",
+    "Learning and reasoning"
+  ],
+  "tags": [
+    "reinforcement learning",
+    "logistics",
+    "curriculum learning"
+  ],
+  "kind": "simulation",
+  "stage": "working prototype",
+  "relationship": "affiliated work",
+  "organization": "EvalSim",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Freight simulator, policy experiments and verification"
+    }
+  ],
+  "approach": "The Meridian Harbor experiment gave each learned dispatcher 2,304 practice shifts under uniform or adaptive sampling. Each faced the same 168 held-out shifts as the hand-coded dispatcher. The ledger verifies arrival times, shipment quantities and resource use.",
+  "findings": "Across three training seeds, uniform sampling completed every order on time in 82.5% of shifts and adaptive sampling in 78.4%. On the 48 shifts with unfamiliar disruption combinations, the hand-coded dispatcher succeeded in 83.3%, compared with 61.8% for uniform training and 50.0% for adaptive training.",
+  "limitations": "The reported rates come from the original Meridian Harbor scenarios. The three training seeds share one evaluation set, and the browser demo displays a single checkpoint.",
+  "artifacts": [
+    {
+      "title": "Run the Meridian Harbor simulator",
+      "kind": "interactive simulation",
+      "url": "https://arhaan2.github.io/evalsim-dispatch/"
+    },
+    {
+      "title": "Meridian Harbor evaluation results",
+      "kind": "report",
+      "url": "https://github.com/Arhaan2/evalsim-dispatch/blob/main/training/RESULTS.md"
+    },
+    {
+      "title": "Simulator, experiments and verifier",
+      "kind": "code",
+      "url": "https://github.com/Arhaan2/evalsim-dispatch"
+    }
+  ],
+  "opportunity": {
+    "question": "Which dispatch decision causes two policies to miss different deadlines?",
+    "task": "Replay the same disrupted shift under two policies and trace one committed shipment through the ledger.",
+    "artifact": "A paired replay with the first differing decision and each shipment’s arrival time."
+  },
+  "related": [
+    "evalsim-research"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-11-30"
+}

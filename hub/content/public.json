@@ -2,10 +2,15 @@
   "projects": [
     "weight-space-editing",
     "browser-llm-bench",
+    "dodge-this",
     "recovery-gym",
     "synthetic-data-lab",
     "agent-skill-exchange",
     "evalsim-research",
+    "evalsim-dispatch",
+    "patchwork-lab",
+    "receipt",
+    "human-control-agent-restarts",
     "neptune",
     "osworld-v2",
     "ursa-rover",
@@ -22,6 +27,11 @@
     "xrpl-lending",
     "stock-forecasting",
     "graphics-studies",
+    "san-francisco-3d",
+    "song-neighbors",
+    "nextplay",
+    "higgsfield-rebuild",
+    "mutuallens",
     "startales"
   ],
   "people": [

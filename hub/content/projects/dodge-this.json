@@ -1,0 +1,57 @@
+{
+  "slug": "dodge-this",
+  "title": "Dodge This",
+  "summary": "Watch a reinforcement-learning agent dodge incoming balls, compare its checkpoints or take over the turret.",
+  "question": "How much longer does the agent survive after training against an automatic turret?",
+  "areas": [
+    "Learning and reasoning",
+    "Agents and evaluation"
+  ],
+  "tags": [
+    "reinforcement learning",
+    "deep Q-learning",
+    "policy evaluation"
+  ],
+  "kind": "simulation",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "Independent project",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Project creator"
+    }
+  ],
+  "approach": "Three saved deep Q-network checkpoints and a random movement policy face the automatic turret on the same 100 trial seeds. Each trial ends when a ball hits the agent or the agent survives 20 seconds.",
+  "findings": "The 100,000-step checkpoint survived 5.644 seconds on average and cleared five trials. Random movement averaged 2.006 seconds and cleared none.",
+  "limitations": "The scores cover the bundled checkpoints and automatic turret. A human controlling the turret changes the opponent, and a new browser training run produces a separate policy.",
+  "artifacts": [
+    {
+      "title": "Play and compare checkpoints",
+      "kind": "simulation",
+      "url": "https://arhaan2.github.io/dodge-this/"
+    },
+    {
+      "title": "Survival and clear counts",
+      "kind": "data",
+      "url": "https://arhaan2.github.io/dodge-this/models/metrics.json"
+    },
+    {
+      "title": "Training code and evaluation protocol",
+      "kind": "code",
+      "url": "https://github.com/Arhaan2/dodge-this"
+    }
+  ],
+  "opportunity": {
+    "question": "How sensitive is the survival advantage to the choice of trial seeds?",
+    "task": "Repeat the comparison on a fresh set of shared seeds using the bundled checkpoints and the same turret.",
+    "artifact": "A table of mean survival and 20-second clears for each policy, with the seeds used."
+  },
+  "related": [
+    "recovery-gym"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-12-10"
+}

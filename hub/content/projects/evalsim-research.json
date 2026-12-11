@@ -30,9 +30,9 @@
       "role": "EvalSim co-founder"
     }
   ],
-  "approach": "The public environments model freight decisions, software repair and refund verification. Replays expose the sequence of decisions, the resulting state and the available outcome checks.",
-  "findings": "The public refund examples show how a timeout can leave the visible reply and the eventual transaction state out of step. The environment provides two recorded cases to inspect.",
-  "limitations": "These cases belong to EvalSim and cover specific simulated workflows. The public replays alone do not establish transfer to operational systems or adaptive self-play results.",
+  "approach": "DISPATCH verifies freight deliveries against a shipment ledger. Patchwork Lab tests a code change against the affected contract and healthy endpoints. Receipt checks whether the account observations support what an agent reports to a customer.",
+  "findings": "The public replays let readers follow a specific decision to its outcome. For example, Receipt shows how the same timeout can follow either a recorded refund request or a failed submission. Checking the order history distinguishes the two.",
+  "limitations": "Each environment defines its own tasks, policies and scoring rules. Its results apply to the simulated workflows and cases described in the individual project record.",
   "artifacts": [
     {
       "title": "EvalSim environments",
@@ -51,10 +51,13 @@
     "artifact": "A short case comparison with links to the two outcomes."
   },
   "related": [
+    "evalsim-dispatch",
+    "patchwork-lab",
+    "receipt",
     "recovery-gym"
   ],
   "visibility": "public",
   "reviewState": "published",
-  "lastReviewedAt": "2026-11-30",
+  "lastReviewedAt": "2026-12-10",
   "lastActivityAt": null
 }
