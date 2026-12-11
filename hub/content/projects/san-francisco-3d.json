@@ -1,0 +1,48 @@
+{
+  "slug": "san-francisco-3d",
+  "title": "San Francisco in 3D",
+  "summary": "A Blender reconstruction and a lighter browser model let visitors explore the same San Francisco waterfront, hills and neighborhoods at different levels of detail.",
+  "question": "Which details of a city scene can be loaded on demand while keeping its neighborhoods recognizable?",
+  "areas": ["Applied studies", "Computing and infrastructure"],
+  "tags": ["geospatial visualization", "Blender", "browser graphics"],
+  "kind": "tool",
+  "stage": "completed study",
+  "relationship": "independent prior work",
+  "organization": "Independent graphics project",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Creator, with Codex"
+    }
+  ],
+  "approach": "The project combines historical DataSF building footprints, terrain elevations and aerial imagery with procedural street and landmark details. A full Blender scene supplies the still renders. The interactive edition loads extra neighborhood geometry as visitors explore.",
+  "findings": "The gallery presents seven renders from the full scene. Visiting the Mission District and Pacific Heights loads 1,180 additional low-rise buildings across the two neighborhoods.",
+  "limitations": "The building footprints are historical. The lighting, façades and landmarks include artistic approximations, and the browser scene omits some distant geometry and fine street detail.",
+  "artifacts": [
+    {
+      "title": "City explorer and render gallery",
+      "kind": "interactive model",
+      "url": "https://arhaan2.github.io/san-francisco-3d/"
+    },
+    {
+      "title": "Blender scene, renders and generators",
+      "kind": "release",
+      "url": "https://github.com/Arhaan2/san-francisco-3d/releases/tag/v1.0"
+    },
+    {
+      "title": "Browser source and data credits",
+      "kind": "repository",
+      "url": "https://github.com/Arhaan2/san-francisco-3d"
+    }
+  ],
+  "opportunity": {
+    "question": "What changes when the same block is viewed in the full scene and the browser edition?",
+    "task": "Match a camera position in both editions and identify which building or street details survive.",
+    "artifact": "Two annotated views with their camera settings and location."
+  },
+  "related": ["graphics-studies"],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-11-18"
+}

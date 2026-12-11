@@ -1,0 +1,48 @@
+{
+  "slug": "higgsfield-rebuild",
+  "title": "Frame Studio",
+  "summary": "A Higgsfield-inspired shot editor lets a creator change camera direction on a copy, then reopen both versions and export the exact shot brief.",
+  "question": "Can a creator vary a shot’s camera direction without losing the prompt, reference image or original draft?",
+  "areas": ["Applied studies", "Computing and infrastructure"],
+  "tags": ["creative tools", "draft persistence", "workflow evaluation"],
+  "kind": "tool",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "8x creative studio assignment",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Project implementation"
+    }
+  ],
+  "approach": "Each saved shot pairs a prompt with its reference image. Duplicating a shot creates a separate draft. The public workflow test applied a new camera direction to a copy, saved and reopened it, exported its brief, then reopened the original.",
+  "findings": "The reopened copy retained the edited prompt and the same uploaded image. Its downloaded brief preserved the exact movement text, and the original retained its earlier state. The release also passed 11 hosted HTTP checks.",
+  "limitations": "Live generation was disabled during evaluation. The camera preview moves an existing image locally. The recorded workflow provides no measurement of generated image or video quality.",
+  "artifacts": [
+    {
+      "title": "Frame Studio",
+      "kind": "live application",
+      "url": "https://higgsfield-rebuild.arhaan2.workers.dev/"
+    },
+    {
+      "title": "Recorded public shot-variation workflow",
+      "kind": "verification report",
+      "url": "https://github.com/Arhaan2/higgsfield-rebuild/blob/593e55bbf50b6c19c4d8381c07fb11c50d8d6f99/docs/verification/creative-public.md"
+    },
+    {
+      "title": "Studio source and evaluation scope",
+      "kind": "repository",
+      "url": "https://github.com/Arhaan2/higgsfield-rebuild"
+    }
+  ],
+  "opportunity": {
+    "question": "Which changes to a duplicate can a reader recover from its exported brief?",
+    "task": "Compare exported briefs before and after revising the camera direction on a duplicate shot.",
+    "artifact": "An annotated pair of briefs made from an openly shareable reference image."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-10-12"
+}

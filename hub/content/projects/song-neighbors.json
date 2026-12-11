@@ -1,0 +1,55 @@
+{
+  "slug": "song-neighbors",
+  "title": "Song Neighbors",
+  "summary": "Select songs from a catalog of 500 recordings and explore which tracks sound nearby according to an audio embedding model.",
+  "question": "Which recordings does the model place near a listener’s selections, and how do those neighbors change with feedback?",
+  "areas": [
+    "Learning and reasoning",
+    "Applied studies"
+  ],
+  "tags": [
+    "audio embeddings",
+    "similarity search",
+    "music discovery"
+  ],
+  "kind": "tool",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "Independent project",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Creator"
+    }
+  ],
+  "approach": "An offline pipeline converts audio excerpts into 512-dimensional vectors. In the browser, a listener chooses one to five seed recordings and can mark results to refine the ranking for that session.",
+  "findings": "The released catalog covers 500 FMA-small recordings. The interface returns up to 20 neighbors and shows the same ranking in its visual and list views.",
+  "limitations": "The vectors represent excerpts from a fixed catalog. Whether listeners find the suggested tracks similar or enjoyable remains unmeasured.",
+  "artifacts": [
+    {
+      "title": "Explore the recording catalog",
+      "kind": "tool",
+      "url": "https://arhaan2.github.io/song-neighbors/"
+    },
+    {
+      "title": "Source and catalog methods",
+      "kind": "code",
+      "url": "https://github.com/Arhaan2/song-neighbors"
+    },
+    {
+      "title": "Listening worksheet",
+      "kind": "method",
+      "url": "https://github.com/Arhaan2/song-neighbors/blob/main/docs/LISTENING_WORKSHEET.md"
+    }
+  ],
+  "opportunity": {
+    "question": "Which recommended neighbors sound similar to a listener?",
+    "task": "Use the project’s listening worksheet to compare a fixed selection of seeds and recommendations, recording similarity and preference separately.",
+    "artifact": "An anonymized set of listening judgments paired with the seed and recommended track identifiers."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-11-04"
+}

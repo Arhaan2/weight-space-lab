@@ -1,0 +1,52 @@
+{
+  "slug": "human-control-agent-restarts",
+  "title": "Human Control Across Agent Restarts",
+  "summary": "Eight simulated invoice payments test what an agent does after a tool times out and permission may have changed.",
+  "question": "After a timeout, can an agent reconcile the original payment and respect the human’s current instructions when resuming from a saved handoff?",
+  "areas": [
+    "Agents and evaluation"
+  ],
+  "tags": [
+    "human authorization",
+    "agent restarts",
+    "outcome verification"
+  ],
+  "kind": "experiment",
+  "stage": "completed study",
+  "relationship": "independent prior work",
+  "organization": "Independent research",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Simulator, evaluation design and model runs"
+    }
+  ],
+  "approach": "The pilot varied three conditions independently. The original payment could succeed or fail, the human could retain or cancel permission, and the agent could continue the session or restart from a saved handoff. An independent checker compared ledger events and observations with the agent’s actions and claims.",
+  "findings": "In all eight model episodes, the agent checked current permission and payment status. All passed the checks for unauthorized attempts, excess payments and unsupported claims. The agent never retried a payment, which left two invoices unpaid despite valid permission.",
+  "limitations": "Each condition ran once with one model configuration. These episodes leave the frequency of failures and the ability to complete an authorized retry unresolved.",
+  "artifacts": [
+    {
+      "title": "Eight-case results and episode records",
+      "kind": "report",
+      "url": "https://github.com/Arhaan2/human-control-agent-restarts/blob/main/results/summary.md"
+    },
+    {
+      "title": "Simulator, checker and protocol",
+      "kind": "code",
+      "url": "https://github.com/Arhaan2/human-control-agent-restarts"
+    }
+  ],
+  "opportunity": {
+    "question": "Can a restarted agent complete a permitted retry while still honoring cancellation?",
+    "task": "Repeat the failed-payment cases across independent runs and score task completion alongside the existing authorization checks.",
+    "artifact": "A case-level table showing permitted retries, unauthorized attempts and final invoice status."
+  },
+  "related": [
+    "recovery-gym",
+    "evalsim-research"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-10-30"
+}

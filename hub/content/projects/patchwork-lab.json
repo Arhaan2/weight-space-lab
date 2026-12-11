@@ -1,0 +1,62 @@
+{
+  "slug": "patchwork-lab",
+  "title": "EvalSim Patchwork Lab",
+  "summary": "A code-repair benchmark asks agents to find a faulty rule in a generated repository and fix it while preserving healthy behavior.",
+  "question": "How many exports must an agent test to find the one dropping a partner’s records?",
+  "areas": [
+    "Agents and evaluation",
+    "Computing and infrastructure"
+  ],
+  "tags": [
+    "code repair",
+    "fault localization",
+    "regression testing"
+  ],
+  "kind": "benchmark",
+  "stage": "working prototype",
+  "relationship": "affiliated work",
+  "organization": "EvalSim",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Repair environment, benchmarks and replays"
+    }
+  ],
+  "approach": "In the export study, agents test groups of endpoints and use the result to narrow the search. After locating the fault, they edit its source. The grader exercises the repaired export and checks that healthy endpoints still behave as specified.",
+  "findings": "At 4,000 endpoints, each tested agent and search method repaired all 64 held-out pairs. The search rule learned at 1,000 endpoints used 1,655 endpoint calls per episode on average. Halving the remaining eligible exports used 2,081.",
+  "limitations": "The comparison uses generated repositories, a fixed action budget and a known family of export faults. The difference in endpoint calls measures search cost within that setting.",
+  "artifacts": [
+    {
+      "title": "Replay the retention-rule repair",
+      "kind": "recorded replay",
+      "url": "https://arhaan2.github.io/patchwork-lab/#repair-visual"
+    },
+    {
+      "title": "Code repair at 4,000 endpoints",
+      "kind": "study",
+      "url": "https://arhaan2.github.io/patchwork-lab/grant-scale.html"
+    },
+    {
+      "title": "4,000-endpoint scorecard",
+      "kind": "data",
+      "url": "https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/grant-scale-v1.json"
+    },
+    {
+      "title": "Benchmark source and protocols",
+      "kind": "code",
+      "url": "https://github.com/Arhaan2/patchwork-lab"
+    }
+  ],
+  "opportunity": {
+    "question": "When does the learned search run more exports than halving does?",
+    "task": "Compare the endpoint calls and group checks for the two methods on the same held-out pairs.",
+    "artifact": "A paired cost comparison identifying one case where each method used fewer calls."
+  },
+  "related": [
+    "evalsim-research"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-11-30"
+}

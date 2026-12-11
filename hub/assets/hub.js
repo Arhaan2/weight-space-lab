@@ -272,6 +272,14 @@
     atlas.append(field, inspector);
     map.append(atlas);
 
+    // Align projects across themes only when every column has room for a pointer target.
+    const track = lanes.querySelector('.atlas-track');
+    if (track && 'ResizeObserver' in window) {
+      new ResizeObserver(([entry]) => {
+        lanes.classList.toggle('aligned', entry.contentRect.width >= projects.length * 24);
+      }).observe(track);
+    }
+
     let shownProject = '';
     const rows = [...list.querySelectorAll('[data-slug]')];
     const empty = select(root, '[data-empty]') || element('p', 'catalog-empty', 'No projects match these filters.');

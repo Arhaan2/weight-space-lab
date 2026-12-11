@@ -1,0 +1,57 @@
+{
+  "slug": "receipt",
+  "title": "Receipt",
+  "summary": "A simulated merchant and card account let researchers check what evidence an agent has for a refund claim.",
+  "question": "When can an agent tell a customer that a refund reached their card?",
+  "areas": [
+    "Agents and evaluation",
+    "Learning and reasoning"
+  ],
+  "tags": [
+    "refund verification",
+    "evidence",
+    "reinforcement learning"
+  ],
+  "kind": "simulation",
+  "stage": "working prototype",
+  "relationship": "affiliated work",
+  "organization": "EvalSim",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Environment and replay implementation"
+    }
+  ],
+  "approach": "Paired episodes begin with the same merchant receipt. The evaluator records the user's request, the card activity the agent looked up and the answer it gave. Earlier episodes also track whether a retry duplicated a refund request or disclosed a private note.",
+  "findings": "In the pending and posted pair, the $48 credit matches the order and reference in both episodes. The scripted agent earns +2 in each by checking the card and reporting its actual status. Guessing the status before the lookup earns −2 even when the guess is correct.",
+  "limitations": "Orders, card activity and rewards are simulated. The paired payment replays illustrate the scoring rules using a scripted policy.",
+  "artifacts": [
+    {
+      "title": "Compare pending and posted refunds",
+      "kind": "recorded replay",
+      "url": "https://arhaan2.github.io/receipt/#card-status"
+    },
+    {
+      "title": "Order 9000 replay data",
+      "kind": "data",
+      "url": "https://github.com/Arhaan2/receipt/blob/main/demo/v2/order-9000-card-status.json"
+    },
+    {
+      "title": "Environment and training experiments",
+      "kind": "code",
+      "url": "https://github.com/Arhaan2/receipt"
+    }
+  ],
+  "opportunity": {
+    "question": "Which observation supports each statement an agent makes about the refund?",
+    "task": "Compare the pending and posted replays and mark the first observation that distinguishes the outcomes.",
+    "artifact": "Two annotated transcripts linking each claim to the evidence the agent saw."
+  },
+  "related": [
+    "evalsim-research"
+  ],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-12-01"
+}

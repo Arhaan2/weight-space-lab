@@ -1,0 +1,48 @@
+{
+  "slug": "mutuallens",
+  "title": "MutualLens",
+  "summary": "A browser tool compares exported Instagram follower and following lists, flags incomplete inputs and lets people inspect the results locally.",
+  "question": "How can a comparison show which accounts differ between two lists when an export may be incomplete?",
+  "areas": ["Applied studies", "Computing and infrastructure"],
+  "tags": ["local data processing", "partial data", "privacy"],
+  "kind": "tool",
+  "stage": "working prototype",
+  "relationship": "independent prior work",
+  "organization": "Independent software project",
+  "contributors": [
+    {
+      "name": "Arhaan Aggarwal",
+      "role": "Creator"
+    }
+  ],
+  "approach": "The checker reads JSON, HTML or ZIP exports in a browser worker and combines files from split lists. It compares the two directions and marks differences as provisional when it recognizes missing input.",
+  "findings": "The release report records 21 passing hosted checks across three browser engines. They covered a synthetic example with 6,000 entries in each list and 4,500 shared accounts, as well as split-file warnings and reopening exported results.",
+  "limitations": "The browser checks used synthetic exports. Username-based collection is disabled on the deployed service and has no verified live result.",
+  "artifacts": [
+    {
+      "title": "File comparison tool",
+      "kind": "live application",
+      "url": "https://mutuallens-app.pages.dev/"
+    },
+    {
+      "title": "Release and browser verification",
+      "kind": "report",
+      "url": "https://github.com/Arhaan2/mutuallens/blob/2e18a156d35f60cf47829d2894b9ab5978395804/docs/release-current.md"
+    },
+    {
+      "title": "Checker source and supported formats",
+      "kind": "repository",
+      "url": "https://github.com/Arhaan2/mutuallens"
+    }
+  ],
+  "opportunity": {
+    "question": "Which differences remain interpretable after one part of a split list is removed?",
+    "task": "Compare a synthetic split export before and after withholding one file and trace the warnings to the affected results.",
+    "artifact": "A synthetic fixture and an annotated comparison."
+  },
+  "related": [],
+  "visibility": "public",
+  "reviewState": "published",
+  "lastReviewedAt": "2026-12-10",
+  "lastActivityAt": "2026-09-19"
+}
